@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
 const context = { window: {} };
-for (const file of ['data', 'learning', 'materials', 'videos']) {
+for (const file of ['data', 'learning', 'materials', 'videos', 'lesson-videos']) {
   vm.runInNewContext(await readFile(new URL(`../assets/${file}.js`, import.meta.url), 'utf8'), context);
 }
 const { PORTAL_DATA: data, PORTAL_LEARNING: learning, PORTAL_MATERIALS: materials, PORTAL_VIDEOS: videos } = context.window;
@@ -12,19 +12,20 @@ const { PORTAL_DATA: data, PORTAL_LEARNING: learning, PORTAL_MATERIALS: material
 test('all 13 navigator examples have unique text cases and resolve to rules and videos', () => {
   assert.deepEqual(Array.from(data.navigatorCases, c => c.number), Array.from({ length: 13 }, (_, i) => String(i + 1).padStart(3, '0')));
   assert.equal(new Set(data.navigatorCases.map(c => c.caseId)).size, 13);
-  const linkedVideos = new Set();
   for (const entry of data.navigatorCases) {
     const c = data.cases.find(c => c.id === entry.caseId);
     assert.equal(c?.navigatorId, entry.number);
     assert.ok(c.question && c.why && c.next && c.choices[c.correct]);
     assert.ok(c.ruleIds.length);
     for (const key of c.ruleIds) assert.ok(data.practiceRules[key], `${entry.number}/${key}`);
-    for (const id of c.videoIds) {
-      assert.ok(videos.some(v => v.id === id), `Missing video ${id}`);
-      linkedVideos.add(id);
-    }
+    for (const id of entry.videoIds) assert.ok(c.videoIds.includes(id), `Missing navigator link ${id}`);
   }
-  assert.equal(linkedVideos.size, videos.length, 'each published video has a reverse link to its text case');
+});
+
+test('each listed video links to a practice case', () => {
+  const linkedVideos = new Set(data.cases.flatMap(c => c.videoIds || []));
+  for (const id of linkedVideos) assert.ok(videos.some(v => v.id === id), `Missing video ${id}`);
+  for (const video of videos) assert.ok(linkedVideos.has(video.id), `Missing practice case for ${video.id}`);
 });
 
 test('24 working questions and all cases have valid rules, helpers and case references', () => {

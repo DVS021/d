@@ -40,6 +40,9 @@ const study = await readFile(new URL('assets/study.js', root), 'utf8');
 const studyUI = await readFile(new URL('assets/study-ui.js', root), 'utf8');
 const tests = await readFile(new URL('assets/tests.js', root), 'utf8');
 const videos = videoCatalogScript(catalog);
+const lessonVideos = html.includes('assets/lesson-videos.js')
+  ? await readFile(new URL('assets/lesson-videos.js', root), 'utf8')
+  : '';
 const videoUtils = await readFile(new URL('assets/video-utils.js', root), 'utf8');
 const learning = await readFile(new URL('assets/learning.js', root), 'utf8');
 const learningUI = await readFile(new URL('assets/learning-ui.js', root), 'utf8');
@@ -59,7 +62,7 @@ for (const name of (await readdir(new URL('trainer/audio/', root))).sort()) {
 // One content version keeps cached scripts, data and styles from different
 // releases from being combined. Both branch Pages and Actions use these URLs.
 const version = createHash('sha256').update(JSON.stringify([
-  html, css, data, app, tests, videos, videoUtils, learning, learningUI,
+  html, css, data, app, tests, videos, lessonVideos, videoUtils, learning, learningUI,
   navigation, materials, materialsUI, study, studyUI, [...trainerFiles], trainerAudioHashes,
 ])).digest('hex').slice(0, 12);
 const publishedHtml = html.replace(/((?:src|href)="assets\/[^"?]+\.(?:js|css))"/g, `$1?v=${version}"`);
@@ -79,6 +82,7 @@ const standalone = html
   .replace('<script src="assets/data.js" defer></script>', () => `<script>${data}</script>`)
   .replace('<script src="assets/tests.js" defer></script>', () => `<script>${tests}</script>`)
   .replace('<script src="assets/videos.js" defer></script>', () => `<script>${videos}</script>`)
+  .replace('<script src="assets/lesson-videos.js" defer></script>', () => `<script>${lessonVideos}</script>`)
   .replace('<script src="assets/video-utils.js" defer></script>', () => `<script>${videoUtils}</script>`)
   .replace('<script src="assets/learning.js" defer></script>', () => `<script>${learning}</script>`)
   .replace('<script src="assets/learning-ui.js" defer></script>', () => `<script>${learningUI}</script>`)

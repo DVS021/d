@@ -9,6 +9,15 @@ export async function loadVideoCatalog(rootDirectory) {
   if (!match) throw new Error('Cannot read video catalog.');
   const manual = JSON.parse(match[1]);
   if (!Array.isArray(manual)) throw new Error('Video catalog must be an array.');
+  const lessons = await readFile(resolve(root, 'assets/lesson-videos.js'), 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  });
+  if (lessons) {
+    const lessonCatalog = lessons.match(/window\.PORTAL_LESSON_VIDEOS = ([\s\S]*?\n\]);/);
+    if (!lessonCatalog) throw new Error('Cannot read lesson video catalog.');
+    manual.push(...JSON.parse(lessonCatalog[1]));
+  }
   const mediaDirectory = resolve(root, 'media/videos');
   let files;
   try {

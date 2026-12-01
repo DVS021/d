@@ -16,6 +16,7 @@ const allowedFiles = new Map([
   ['/assets/study.js', ['assets/study.js', 'text/javascript; charset=utf-8']],
   ['/assets/study-ui.js', ['assets/study-ui.js', 'text/javascript; charset=utf-8']],
   ['/assets/videos.js', ['assets/videos.js', 'text/javascript; charset=utf-8']],
+  ['/assets/lesson-videos.js', ['assets/lesson-videos.js', 'text/javascript; charset=utf-8']],
   ['/assets/video-utils.js', ['assets/video-utils.js', 'text/javascript; charset=utf-8']],
   ['/assets/rarus-logo.png', ['assets/rarus-logo.png', 'image/png']],
   ['/assets/learning.js', ['assets/learning.js', 'text/javascript; charset=utf-8']],
