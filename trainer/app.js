@@ -1,4 +1,4 @@
-import { guidedTurn, roles, voiceCases, voiceCaseTopics } from './engine.js?v=f64e985798b1';
+import { guidedTurn, roles, voiceCases, voiceCaseTopics } from './engine.js?v=7fd3369e3a9e';
 
 const $ = id => document.getElementById(id);
 const audio = $('speechAudio'), scene = $('avatarScene');

@@ -133,12 +133,12 @@ def standard(number, source):
         blocks[0]['type'] = 'title'
         for index, block in enumerate(blocks):
             block['id'] = f'std-{number}-block-{index:03}'
-        return {'id': number, 'title': blocks[0]['text'], 'edition': 'Редакция 2 от ' + ('23.09.2026' if number == 4 else '18.09.2026'),
+        return {'id': number, 'title': blocks[0]['text'], 'edition': 'Редакция 2 от ' + {4:'23.09.2026',5:'25.09.2026'}.get(number,'18.09.2026'),
                 'source': source, 'blocks': blocks}
 
 
 def lesson(number=1):
-    stem = {1:'lesson-1-why-standards',2:'lesson-2-routing',3:'lesson-3-lead','3-advanced':'lesson-3-lead-advanced',6:'lesson-6-standards-control'}[number]
+    stem = {1:'lesson-1-why-standards',2:'lesson-2-routing',3:'lesson-3-lead','3-advanced':'lesson-3-lead-advanced',4:'lesson-4-interest-funnel',6:'lesson-6-standards-control'}[number]
     with ZipFile(ROOT / f'documents/{stem}.pptx') as archive:
         # Follow presentation relationships, not the order of filenames in ZIP.
         relationships = {r.get('Id'): r.get('Target') for r in
@@ -164,6 +164,9 @@ def lesson(number=1):
             result.update(title='Лид и квалификация Лида', subtitle='Стандарт №4 · работа с Лидом и решение по квалификации', label='Урок 3')
             if number == 3:
                 result['listed'] = False
+        if number == 4:
+            result.update(title='Интерес и воронка продаж',
+                          subtitle='Как вести конкретную сделку: факты, стадия, следующий шаг и результат', label='Урок 4')
         if number == 6:
             result.update(title='Контроль за соблюдением требований стандартов продаж СМБ',
                           subtitle='Анна Бунова · контроль на фактах и диагностические критерии', label='Урок 6')
@@ -173,10 +176,10 @@ def lesson(number=1):
 
 
 if __name__ == '__main__':
-    sources = ['documents/glossary-v2.docx', 'documents/standard-2-v2.docx', 'documents/standard-3-v2.docx', 'documents/standard-4-v2.docx']
-    lessons = [lesson(1), lesson(2), lesson(3), lesson('3-advanced'), lesson(6)]
+    sources = ['documents/glossary-v2.docx', 'documents/standard-2-v2.docx', 'documents/standard-3-v2.docx', 'documents/standard-4-v2.docx', 'documents/standard-5-v2.docx']
+    lessons = [lesson(1), lesson(2), lesson(3), lesson('3-advanced'), lesson(4), lesson(6)]
     materials = {'standards': [standard(n, source) for n, source in enumerate(sources, 1)],
                  'lesson': lessons[0], 'lessons': lessons}
     serialized = json.dumps(materials, ensure_ascii=False, indent=2).replace('<', '\\u003c')
     (ROOT / 'assets/materials.js').write_text('// Generated from the supplied final originals by scripts/import-materials.py.\nwindow.PORTAL_MATERIALS = ' + serialized + ';\n')
-    print('Imported full standards 1–4 and lesson presentations 1–3 and 6')
+    print('Imported full standards 1–5 and lesson presentations 1–4 and 6')

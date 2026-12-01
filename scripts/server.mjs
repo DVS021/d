@@ -42,7 +42,7 @@ const allowedFiles = new Map([
   ['/documents/sales-memos-v2.pdf', ['documents/sales-memos-v2.pdf', 'application/pdf']],
 ]);
 
-for (const [name,mime] of [['standard-4-v2.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'],['lesson-3-presenter-notes.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'],['lesson-3-lead.pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation'],['lesson-3-lead-advanced.pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation']]) allowedFiles.set('/documents/'+name,['documents/'+name,mime]);
+for (const [name,mime] of [['standard-4-v2.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'],['standard-5-v2.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'],['lesson-4-interest-funnel.pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation'],['lesson-3-presenter-notes.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'],['lesson-3-lead.pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation'],['lesson-3-lead-advanced.pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation']]) allowedFiles.set('/documents/'+name,['documents/'+name,mime]);
 
 allowedFiles.set('/trainer/portrait-cartoon-20261109.png',['trainer/portrait-cartoon-20261109.png','image/png']);
 allowedFiles.set('/trainer/portrait-speaking-natural-20261109.png',['trainer/portrait-speaking-natural-20261109.png','image/png']);
