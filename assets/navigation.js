@@ -8,6 +8,7 @@
     if (reference) return 'standard/' + reference[1];
     if (['practice/schemes', 'scenarios/schemes', 'schemes'].includes(route)) return 'visuals';
     if (route === 'scenarios' || route === 'cases' || route === 'practice') return 'practice/cases';
+    if (/^practice\/cases\/collection\/interest-(?:work|lesson-4)$/.test(route)) return 'practice/cases/topic/interests';
     if (route === 'videos') return 'practice/videos';
     if (route === 'practice/tests' || route.startsWith('practice/tests/')) return 'quiz' + route.slice('practice/tests'.length);
     if (route === 'practice/lessons' || /^lesson\/[12](?:\/\d+)?$/.test(route)) return 'sources/lessons';

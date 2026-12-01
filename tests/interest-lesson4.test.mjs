@@ -20,7 +20,6 @@ test('lesson 4 has three distinct exercises linked to their original situation, 
   assert.ok(d.practiceTopics.find(t=>t.id==='interests').caseIds.includes(c.id));
   assert.ok(d.workQuestions.some(q=>q.caseIds.includes(c.id)));
  }
- const collection=d.practiceCollections.find(c=>c.id==='interest-lesson-4');assert.equal(collection.lesson,'4');assert.deepEqual([...collection.caseIds],Array.from(cases,c=>c.id));
 });
 
 test('interest exercises distinguish lost ownership, one actual call and a documented pause',()=>{

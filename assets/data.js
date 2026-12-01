@@ -55,7 +55,7 @@ window.PORTAL_DATA = (() => {
   const cases=[
     {id:'repeat',title:'Клиент обратился повторно',tag:'Входящий поток',difficulty:'Начальный',standards:[2,3,5],roles:['employee','dispatcher','manager'],question:'Клиент снова звонит по покупке лицензии. По тому же предмету уже есть активный Интерес. Как поступить?',choices:['Создать новый Лид — ведь это новое обращение','Найти действующий Интерес, связать контакт и передать владельцу','Закрыть обращение без фиксации'],correct:1,why:'Повторный канал или новый контакт не означают новый предмет продажи. История продолжается в существующем Интересе.',next:'В ЕИС: одно действующее коммерческое направление и непрерывная история контактов.'},
     {id:'handoff',title:'Лид нужно передать другому офису',tag:'Диспетчеризация',difficulty:'Средний',standards:[3,4],roles:['dispatcher','manager','employee'],question:'При квалификации выяснилось, что другой офис обладает нужной компетенцией. Что делать с уже созданным Лидом?',choices:['Создать второй Лид в другом офисе','Передать существующий Лид с историей, причиной и контролем принятия','Отклонить Лид как неподходящий без проверки компетенции'],correct:1,why:'Передача меняет владельца или маршрут, а не обнуляет коммерческую историю и ответственность.',next:'В ЕИС: сохранён исходный Лид, причина передачи, маршрут, принимающая сторона.'},
-    {id:'many',title:'Один запрос — две независимые продажи',tag:'Квалификация',difficulty:'Средний',standards:[4,5],roles:['employee','manager'],question:'Клиент подтвердил поставку ПО и отдельный проект внедрения, каждый со своим сроком и результатом. Как оформить?',choices:['Один Лид → два связанных Интереса','Сразу два Интереса без квалификации','Один Интерес для всех независимых проектов'],correct:0,why:'Если предметы могут завершиться независимо, модель 1:N позволяет вести каждый Интерес со своей стадией и владельцем.',next:'В ЕИС: один результат квалификации Лида и два связанных самостоятельных Интереса.'},
+    {id:'many',title:'Один запрос — две независимые продажи',tag:'Квалификация Лида',difficulty:'Средний',standards:[4,5],roles:['employee','manager'],question:'Клиент подтвердил поставку ПО и отдельный проект внедрения, каждый со своим сроком и результатом. Как оформить?',choices:['Один Лид → два связанных Интереса','Сразу два Интереса без квалификации','Один Интерес для всех независимых проектов'],correct:0,why:'Если предметы могут завершиться независимо, модель 1:N позволяет вести каждый Интерес со своей стадией и владельцем.',next:'В ЕИС: один результат квалификации Лида и два связанных самостоятельных Интереса.'},
     {id:'outbound',title:'Исходящий звонок без новой потребности',tag:'Исходящий контакт',difficulty:'Начальный',standards:[1,4,6],roles:['employee','manager'],question:'Менеджер позвонил действующему клиенту. Клиент получил информацию, но не подтвердил новую покупку. Нужен Лид?',choices:['Да, по каждому звонку','Нет, достаточно корректно зафиксированного взаимодействия','Нужно сразу создать Интерес'],correct:1,why:'Факт контакта и подтверждённая коммерческая возможность — разные вещи.',next:'В ЕИС: одно Взаимодействие с основанием и результатом без искусственного коммерческого объекта.'},
     {id:'sla',title:'Пропущенный звонок: 10:02 → 10:18',tag:'Контроль SLA',difficulty:'Средний',standards:[1,2],roles:['controller','manager'],question:'Звонок пропущен в 10:02, Лид создан в 10:10, первая попытка обратного контакта в 10:18. Как оценить 15/30-минутный SLA?',choices:['Отсчёт с 10:10, прошло 8 минут','Отсчёт с 10:02, прошло 16 минут: целевой срок превышен, обязательный соблюдён','Просрочки нет, потому что Лид создан вовремя'],correct:1,why:'SLA начинается с исходного входящего события, а не с регистрации внутренней карточки.',next:'По учебному кейсу: целевой SLA 15 минут, обязательный — 30 минут; проверять применимость норм по актуальному документу.'},
     {id:'stage',title:'Стадия Интереса не соответствует работе',tag:'Управление сделкой',difficulty:'Средний',standards:[5],roles:['employee','manager','controller'],question:'Клиент получил предложение, но Интерес всё ещё на ранней стадии. Как поступить?',choices:['Оставить стадию до следующей недели','Подтвердить фактический результат и актуализировать стадию','Передвинуть сразу в максимальную стадию ради отчёта'],correct:1,why:'Стадия должна опираться на доказанный результат, а не на желание улучшить отчётность.',next:'В ЕИС: корректная стадия, подтверждающая история, следующий шаг.'},
@@ -2345,23 +2345,6 @@ window.PORTAL_DATA = (() => {
     "followUpTitle": "Что должно остаться в карточке"
   }
 ]);
- d.practiceCollections=[{
-  "id": "interest-work",
-  "title": "Ведение Интереса: 10 рабочих ситуаций",
-  "description": "От результата разговора и КП до оплаты, завершения продажи и разбора воронки руководителем.",
-  "caseIds": [
-    "result",
-    "quote-ready-not-sent",
-    "revenue-versus-quote",
-    "invoice-agreed-not-paid",
-    "overdue-reschedule",
-    "interest-customer-not-answering",
-    "customer-refusal-interest-outcome",
-    "paid-but-interest-not-finished",
-    "sale-subject-changed-after-discovery",
-    "manager-review-interest-funnel"
-  ]
-}];
  for(const[id,caseIds]of Object.entries({"stage": ["quote-ready-not-sent", "sale-subject-changed-after-discovery"], "revenue": ["manager-review-interest-funnel"], "quality": ["invoice-agreed-not-paid", "paid-but-interest-not-finished", "manager-review-interest-funnel"], "finish": ["interest-customer-not-answering", "customer-refusal-interest-outcome", "paid-but-interest-not-finished"], "plans": ["paid-but-interest-not-finished"], "duplicates": ["sale-subject-changed-after-discovery"]})){const question=d.workQuestions.find(q=>q.id===id);for(const caseId of caseIds)if(!question.caseIds.includes(caseId))question.caseIds.push(caseId);}
 })();
 
@@ -2458,9 +2441,6 @@ window.PORTAL_DATA.practiceTopics=[
       "paid-but-interest-not-finished",
       "sale-subject-changed-after-discovery",
       "customer-refusal-interest-outcome"
-    ],
-    "collectionIds": [
-      "interest-work"
     ]
   },
   {
@@ -2715,19 +2695,8 @@ window.PORTAL_DATA.practiceTopics=[
   }
 ];
  d.cases.push(...cases);
- d.practiceCollections.push({
-  "id": "interest-lesson-4",
-  "title": "Интерес: кейсы урока 4",
-  "description": "Увольнение менеджера, один звонок по двум продажам и согласованная пауза клиента.",
-  "lesson": "4",
-  "caseIds": [
-    "interest-lesson4-owner-left",
-    "interest-lesson4-one-call-two-interests",
-    "interest-lesson4-agreed-pause"
-  ]
-});
  const topic=d.practiceTopics.find(t=>t.id==='interests');
- topic.caseIds.push(...cases.map(c=>c.id));topic.collectionIds.push('interest-lesson-4');
+ topic.caseIds.push(...cases.map(c=>c.id));
  for(const [id,reference]of Object.entries({
   "revenue-versus-quote": {
     "slide": 11,

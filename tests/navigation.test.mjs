@@ -16,6 +16,8 @@ test('old links preserve full standards, separate memos, schemes, test attempts 
     'memo/print': 'memo/print', visuals: 'visuals', 'practice/schemes': 'visuals',
     scenarios: 'practice/cases', 'scenarios/schemes': 'visuals',
     'lesson/1': 'sources/lessons', 'lesson/1/15': 'sources/lessons', 'practice/lessons': 'sources/lessons',
+    'practice/cases/collection/interest-work': 'practice/cases/topic/interests',
+    'practice/cases/collection/interest-lesson-4': 'practice/cases/topic/interests',
     cases: 'practice/cases', videos: 'practice/videos', quiz: 'quiz',
     'quiz/a': 'quiz/a', 'quiz/b/review': 'quiz/b/review',
     'practice/tests': 'quiz', 'practice/tests/a': 'quiz/a', 'practice/tests/b/review': 'quiz/b/review',

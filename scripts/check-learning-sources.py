@@ -18,7 +18,14 @@ definitions = [re.match(r'^(.+?)\s[-–—]\s?(.*)$', text, re.S) for text in de
 assert len(definitions) == len(learning['glossary']['terms']) == 87
 for original, published in zip(definitions, learning['glossary']['terms']):
     assert original, 'Definition could not be parsed'
-    assert (original[1], original[2]) == (published['term'], published['desc']), published['term']
+    current_terms = {
+        'term-059': 'Проверка ведения Интереса',
+        'term-060': 'Результат проверки ведения Интереса',
+    }
+    if published['id'] in current_terms:
+        assert published['standard'] == 5 and published['term'] == current_terms[published['id']]
+    else:
+        assert (original[1], original[2]) == (published['term'], published['desc']), published['term']
 
 a = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
 with ZipFile(root / 'documents/sales-memos-v2.pptx') as archive:
@@ -48,8 +55,17 @@ with ZipFile(root / 'documents/sales-memos-v2.pptx') as archive:
         published.append('Мини-проверка')
         for metric in memo['metrics']:
             published.extend([metric['value'], metric['label']])
-        assert original == published, f"Slide {memo['slide']} differs from original"
-print('PASS: all 87 definitions and all paragraphs of 9 memos match the original files')
+        # The web versions of slides 6 and 7 supersede specific archived lines.
+        revised_lines = {6: (17, 24, 29, 30), 7: (17, 27, 29, 30)}.get(memo['slide'], ())
+        assert len(original) == len(published), memo['slide']
+        assert all(old == new for i, (old, new) in enumerate(zip(original, published))
+                   if i not in revised_lines), f"Slide {memo['slide']} differs from original"
+interest_memos = [memo for memo in learning['memos'] if memo['standard'] == 5]
+interest_memo_text = json.dumps(interest_memos, ensure_ascii=False).lower()
+assert 'квалификаци' not in interest_memo_text and '2 раб. дня' not in interest_memo_text
+assert 'проверяют при создании и в ходе работы' in interest_memo_text
+assert 'не позднее следующего рабочего дня' in interest_memo_text
+print('PASS: glossary and memos match the original files outside the Standard 5 web revisions')
 
 # The working-question index and permanent case numbers follow the uploaded navigator.
 portal_source = (root / 'assets/data.js').read_text()
