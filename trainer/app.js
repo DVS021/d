@@ -1,6 +1,8 @@
-import { guidedTurn, roles, voiceCases, voiceCaseTopics } from './engine.js?v=58c35df92c71';
+import { guidedTurn, roles, voiceCases, voiceCaseTopics } from './engine.js?v=7ee75c5b6277';
+import { initHandoff } from './handoff.js?v=7ee75c5b6277';
 
 const $ = id => document.getElementById(id);
+initHandoff($('handoff'));
 const audio = $('speechAudio'), scene = $('avatarScene');
 const embedded = window.parent !== window;
 const portalOrigin = new URL(document.baseURI).origin;
@@ -150,7 +152,7 @@ function chooseRole(role, announce = true) {
   $('roleIcon').innerHTML = '<svg viewBox="0 0 24 24">' + roleIcons[role] + '</svg>';
   $('messages').replaceChildren();
   message('tutor', 'Здравствуйте! Ваша роль — ' + profile.label + '. Начнём с короткого объяснения смысла стандартов или разберём рабочую ситуацию.');
-  if(keepCase){updateCaseLink();$('messages').replaceChildren();turn('case');}
+  if(keepCase){updateCaseLink();if ($('handoff').hidden){$('messages').replaceChildren();turn('case');}}
   if (embedded) { if (announce) notify('role', { role }); }
   else { try { localStorage.setItem('dvis-role', JSON.stringify(role)); } catch {} }
   resize();
@@ -193,7 +195,33 @@ $('chatForm').onsubmit = event => {
 $('messageInput').onkeydown = event => {
   if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); $('chatForm').requestSubmit(); }
 };
-function selectLinkedCase(id){const value=id==='handoff-default'?'':id;if(![...$('caseTopic').options].some(o=>o.value===value))return;if($('caseTopic').value===value&&state.caseMode)return;$('caseTopic').value=value;$('caseTopic').onchange();}
+function setTrainerMode(handoff, moveFocus = false) {
+  const panel = $('handoff');
+  if (panel.hidden === !handoff) return;
+  if (handoff) {
+    state.request++;
+    state.busy = false;
+    stopVoice();
+  }
+  panel.hidden = !handoff;
+  $('classicCase').hidden = handoff;
+  $('classicMode').setAttribute('aria-pressed', String(!handoff));
+  $('handoffMode').setAttribute('aria-pressed', String(handoff));
+  document.querySelector('.layout').classList.toggle('handoff-active', handoff);
+  if (moveFocus) $(handoff ? 'handoff-heading' : 'classicMode').focus();
+  resize();
+}
+$('classicMode').onclick = () => setTrainerMode(false, true);
+$('handoffMode').onclick = () => setTrainerMode(true, true);
+if (location.hash === '#handoff') setTrainerMode(true);
+function selectLinkedCase(id) {
+  const value = id === 'handoff-default' ? '' : id;
+  if (![...$('caseTopic').options].some(option => option.value === value)) return;
+  setTrainerMode(false);
+  if ($('caseTopic').value === value && state.caseMode) return;
+  $('caseTopic').value = value;
+  $('caseTopic').onchange();
+}
 window.addEventListener('message', event => {
   if (!embedded || event.source !== window.parent || event.origin !== portalOrigin) return;
   if (event.data?.type === 'rarus-portal:stop') stopVoice();

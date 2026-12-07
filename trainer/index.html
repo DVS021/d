@@ -1,8 +1,52 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тренер по стандартам · 1С-Рарус</title><link rel="stylesheet" href="style.css?v=58c35df92c71"><script type="module" src="app.js?v=58c35df92c71"></script></head><body><script>if(new URLSearchParams(location.search).get("embedded")==="1")document.documentElement.classList.add("embedded");</script>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тренер по стандартам · 1С-Рарус</title><link rel="stylesheet" href="style.css?v=7ee75c5b6277"><script type="module" src="app.js?v=7ee75c5b6277"></script></head><body><script>if(new URLSearchParams(location.search).get("embedded")==="1")document.documentElement.classList.add("embedded");</script>
 <header class="top"><a class="brand" href="../index.html#home"><span class="brand-mark">1С</span><span><b>1С-Рарус</b><small>Стандарты продаж СМБ</small></span></a><span class="mode" id="mode">Учебный сценарий</span></header>
 <main class="layout"><section class="mentor-panel"><div class="intro"><span class="eyebrow">ВАШ ТРЕНЕР</span><h1>Стандарты —<br>в разговоре.</h1><p>Разберём, как правила помогают<br>сохранить клиента и следующий шаг.</p></div>
 <div class="avatar-scene" id="avatarScene"><div class="halo"></div><div class="halo-inner"></div><svg class="avatar trainer-portrait" viewBox="0 0 1199 1312" role="img" aria-label="Анимированный портрет ведущего"><defs><radialGradient id="mouth-feather"><stop offset="0.65" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="speaking-mouth-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1199" height="1312"><rect width="1199" height="1312" fill="black"/><ellipse cx="600" cy="630" rx="142" ry="90" fill="url(#mouth-feather)"/></mask></defs><image href="portrait-cartoon-20261109.png" width="1199" height="1312"/><image class="portrait-mouth" href="portrait-speaking-natural-20261109.png" width="1199" height="1312" mask="url(#speaking-mouth-mask)"/></svg>
 <div class="voice-status" id="voiceStatus"><span></span>Готов к разговору</div></div>
 <div class="role-box"><div class="role-identity"><span id="roleIcon" aria-hidden="true"></span><strong id="roleLabel">Общее</strong></div><label for="role">Выберите свою роль</label><select id="role"><option value="general">Общее</option></select><p id="roleFocus">Весь путь клиента</p></div><button class="primary start" id="start">Начать объяснение <span>→</span></button><div class="voice-tools"><button id="voiceToggle" aria-pressed="true">Звук включён</button><button id="stop" disabled>Прервать</button></div><p class="privacy-note">Стандарты продаж · разборы рабочих ситуаций</p></section>
-<section class="dialogue-panel" aria-label="Диалог с тренером"><div class="dialogue-heading"><div><span class="eyebrow">УЧИМСЯ НА СИТУАЦИЯХ</span><h2>Понимать. Применять. Объяснять.</h2></div><span class="lesson-label">Учебный сценарий</span></div><div class="case-topic"><label for="caseTopic">Выберите тему и рабочую ситуацию</label><select id="caseTopic"><option value="">Передача запроса по 1С:УАТ</option></select><a id="casePracticeLink" hidden target="_top">Открыть кейс в практике →</a></div><div class="quick-prompts case-controls"><button id="caseButton">Послушать ситуацию →</button><button id="caseAnswer">Послушать решение</button></div><div id="audioPlayer" class="audio-player" hidden><span id="audioTitle">Запись тренера</span><audio id="speechAudio" controls preload="metadata" aria-label="Запись тренера"></audio></div><div class="messages" id="messages" aria-live="polite"><article class="message tutor welcome"><span class="speaker">ТРЕНЕР</span><p>Здравствуйте! Выберите роль, и мы разберём, зачем нужны стандарты и как они помогают в вашей работе.</p><p>Можно начать с короткого объяснения или сразу перейти к рабочей ситуации.</p></article></div><div class="quick-prompts"><button data-prompt="Зачем нужны стандарты?">Зачем нужны стандарты?</button></div><form id="chatForm"><label class="sr-only" for="messageInput">Ваш ответ или вопрос</label><textarea id="messageInput" maxlength="1500" rows="2" placeholder="Ваш ответ на вопрос или вопрос о смысле стандартов…"></textarea><button class="send" id="send" aria-label="Отправить сообщение">↑</button></form><div class="composer-note"><span id="connectionStatus">Объяснения и практика стандартов продаж</span><span>Enter — отправить</span></div></section></main>
+<section class="dialogue-panel" aria-label="Диалог с тренером"><div class="dialogue-heading"><div><span class="eyebrow">УЧИМСЯ НА СИТУАЦИЯХ</span><h2>Понимать. Применять. Объяснять.</h2></div><span class="lesson-label">Учебный сценарий</span></div><div class="trainer-mode" role="group" aria-label="Режим тренера">
+  <button type="button" id="classicMode" aria-pressed="true" aria-controls="classicCase">Рабочие ситуации</button>
+  <button type="button" id="handoffMode" aria-pressed="false" aria-controls="handoff">Сквозной кейс</button>
+</div><div id="classicCase" class="classic-case"><div class="case-topic"><label for="caseTopic">Выберите тему и рабочую ситуацию</label><select id="caseTopic"><option value="">Передача запроса по 1С:УАТ</option></select><a id="casePracticeLink" hidden target="_top">Открыть кейс в практике →</a></div><div class="quick-prompts case-controls"><button id="caseButton">Послушать ситуацию →</button><button id="caseAnswer">Послушать решение</button></div><div id="audioPlayer" class="audio-player" hidden><span id="audioTitle">Запись тренера</span><audio id="speechAudio" controls preload="metadata" aria-label="Запись тренера"></audio></div><div class="messages" id="messages" aria-live="polite"><article class="message tutor welcome"><span class="speaker">ТРЕНЕР</span><p>Здравствуйте! Выберите роль, и мы разберём, зачем нужны стандарты и как они помогают в вашей работе.</p><p>Можно начать с короткого объяснения или сразу перейти к рабочей ситуации.</p></article></div><div class="quick-prompts"><button data-prompt="Зачем нужны стандарты?">Зачем нужны стандарты?</button></div><form id="chatForm"><label class="sr-only" for="messageInput">Ваш ответ или вопрос</label><textarea id="messageInput" maxlength="1500" rows="2" placeholder="Ваш ответ на вопрос или вопрос о смысле стандартов…"></textarea><button class="send" id="send" aria-label="Отправить сообщение">↑</button></form><div class="composer-note"><span id="connectionStatus">Объяснения и практика стандартов продаж</span><span>Enter — отправить</span></div></div><section class="handoff" id="handoff" aria-labelledby="handoff-heading" hidden>
+  <h2 id="handoff-heading" tabindex="-1">Обращение передано, но его никто не принял</h2>
+  <div class="handoff-body">
+    <ol class="handoff-path" aria-label="Карта клиентского пути">
+      <li><span>Диспетчер</span><strong>Передача</strong><small></small></li>
+      <li><span>Сотрудник ОП</span><strong>Следующий шаг</strong><small></small></li>
+      <li><span>Контролёр</span><strong>Проверка</strong><small></small></li>
+    </ol>
+    <section class="handoff-scene" aria-labelledby="handoff-title">
+      <h3 id="handoff-title" tabindex="-1"></h3>
+      <p class="handoff-feedback" hidden></p>
+      <details class="handoff-received" hidden>
+        <summary>Карточка, полученная от диспетчера</summary>
+        <p></p>
+      </details>
+      <blockquote></blockquote>
+      <p class="handoff-question"></p>
+      <div class="handoff-choices"></div>
+    </section>
+    <form class="handoff-card" hidden>
+      <h3 tabindex="-1">Карточка передачи</h3>
+      <p>Запишите то, что может проверить коллега. Если подтверждения ещё нет, укажите это явно.</p>
+      <label>Запрос клиента <textarea name="request" required maxlength="400" rows="2"></textarea></label>
+      <label>Исполнитель и статус принятия <textarea name="owner" required maxlength="400" rows="2"></textarea></label>
+      <label>Следующий шаг и срок <textarea name="next" required maxlength="400" rows="2"></textarea></label>
+      <button type="submit">Передать карточку сотруднику ОП</button>
+    </form>
+    <section class="handoff-review" hidden aria-labelledby="handoff-review-title">
+      <h3 id="handoff-review-title" tabindex="-1">Разбор клиентского пути</h3>
+      <p class="handoff-outcome"></p>
+      <div class="handoff-findings"></div>
+      <details class="handoff-copy">
+        <summary>Моя карточка передачи</summary>
+        <textarea readonly rows="6" aria-label="Текст карточки для копирования"></textarea>
+        <button type="button">Скопировать карточку</button>
+        <p role="status"></p>
+      </details>
+      <p><a href="../documents/lesson-2-routing.pdf" target="_blank" rel="noopener">Урок 2. Приём и маршрутизация обращений ↗</a></p>
+      <button type="button" class="handoff-reset">Начать заново</button>
+    </section>
+  </div>
+</section></section></main>
 <dialog id="sourceDialog"><button id="closeSource" class="close" aria-label="Закрыть">×</button><h2 id="sourceTitle"></h2><p id="sourceText"></p><a id="sourceLink" target="_blank" rel="noopener noreferrer">Открыть слайд ↗</a></dialog></body></html>
