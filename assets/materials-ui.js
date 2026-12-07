@@ -27,7 +27,49 @@ function renderLessonVideos(lessonId){
  if(!videos.length)return '';
  return `<section class="section-card"><h3>Фрагменты записи</h3><div class="document-actions">${videos.map(video=>H.button(escape(video.title),'video/'+video.id,'secondary small','video')).join('')}</div></section>`;
 }
-function renderLessons(){const selected=location.hash.split('/')[2], slide=location.hash.split('/')[3];const lesson=M.lessons.find(l=>l.id===(selected==='3'&&!slide?'3-advanced':selected));return `<details class="learning-documents section-card" id="lesson-documents"${selected?' open':''}><summary>Учебные презентации</summary><div class="sources-list">${M.lessons.filter(l=>l.listed!==false).map(l=>`<div class="sources-item"><span class="source-number">${l.id.split('-')[0]}</span><span class="source-body"><strong>${escape(l.label||'Урок '+l.id)}. ${escape(l.title)}</strong><small>${escape(l.subtitle)}</small></span><div class="document-actions">${H.button('Открыть урок','sources/lessons/'+l.id,'primary small','book')}${sourceLink(l.source,'Скачать презентацию')}</div></div>`).join('')}</div></details>${lesson?`<section class="section-card" id="lesson-reader"><h2>${escape(lesson.label||'Урок '+lesson.id)}. ${escape(lesson.title)}</h2><div class="document-actions lesson-reader-actions">${lesson.id==='4'?H.button('Практика по Интересу','practice/cases/topic/interests','primary small','puzzle'):''}${sourceLink(lesson.source,'Скачать презентацию')}${lesson.pdf?sourceLink(lesson.pdf,'Скачать PDF'):''}</div>${renderLessonVideos(lesson.id)}<nav class="tag-list">${lesson.slides.map(s=>H.button('Слайд '+s.number,'sources/lessons/'+lesson.id+'/'+s.number,'secondary small','')).join('')}</nav>${lesson.slides.filter(s=>!slide||s.number===+slide).map(s=>`<article class="section-card"><h3>Слайд ${s.number}. ${escape(s.title)}</h3>${s.paragraphs.filter(t=>t!==String(s.number)).map(t=>`<p style="white-space:pre-line">${escape(t)}</p>`).join('')}</article>`).join('')}</section>`:''}`}
+function lessonTitle(lesson){
+ return escape(lesson.label||'Урок '+lesson.id)+'. '+escape(lesson.title);
+}
+function renderLessons(expanded=false){
+ const rows=M.lessons.filter(lesson=>lesson.listed!==false).map(lesson=>`<div class="sources-item">
+  <span class="source-number">${lesson.id.split('-')[0]}</span>
+  <span class="source-body"><strong>${lessonTitle(lesson)}</strong><small>${escape(lesson.subtitle)}</small></span>
+  <div class="document-actions">${H.button('Открыть урок','sources/lessons/'+lesson.id,'primary small','book')}${sourceLink(lesson.source,'Скачать презентацию')}</div>
+ </div>`).join('');
+ return `<details class="learning-documents section-card" id="lesson-documents"${expanded?' open':''}><summary>Учебные презентации</summary><div class="sources-list">${rows}</div></details>`;
+}
+
+function renderLesson(id, slideNumber){
+ // Links to the original lesson 3 slides still use the original deck.
+ const lesson=M.lessons.find(item=>item.id===(id==='3'&&!slideNumber?'3-advanced':id));
+ const back='<a class="back-link" href="#sources/lessons">'+H.icon('back')+' Все уроки</a>';
+ if(!lesson)return back+H.heading('УЧЕБНЫЕ МАТЕРИАЛЫ','Урок не найден','Выберите урок в списке учебных презентаций.');
+ const slides=lesson.slides;
+ const activeIndex=Math.max(0,slides.findIndex(slide=>slide.number===Number(slideNumber)));
+ const slide=slides[activeIndex];
+ const route='sources/lessons/'+lesson.id+'/';
+ const step=(index,label)=>slides[index]
+  ? `<a class="button secondary small" href="#${route}${slides[index].number}">${label}</a>`
+  : `<button class="button secondary small" disabled>${label}</button>`;
+ const outline=slides.map(item=>`<li><a href="#${route}${item.number}"${item===slide?' aria-current="step"':''}><span>${item.number}.</span> ${escape(item.title)}</a></li>`).join('');
+ const text=slide.paragraphs.filter(value=>value!==String(slide.number)&&value.trim()!==slide.title.trim());
+ const practice=lesson.id==='4'?H.button('Практика по Интересу','practice/cases/topic/interests','primary small','puzzle'):'';
+ const pdf=lesson.pdf?`<a class="button secondary small" href="${escape(lesson.pdf)}#page=${slide.number}" target="_blank" rel="noopener">Открыть слайд в PDF ${H.icon('external')}</a>`:'';
+ return `${back}${H.heading('УЧЕБНЫЕ МАТЕРИАЛЫ',lessonTitle(lesson),escape(lesson.subtitle))}
+ <section class="section-card lesson-reader" id="lesson-reader" aria-label="Просмотр урока">
+  <div class="lesson-toolbar">
+   <nav class="lesson-pagination" aria-label="Перелистывание слайдов">
+    ${step(activeIndex-1,'← Назад')}<span>Слайд ${activeIndex+1} из ${slides.length}</span>${step(activeIndex+1,'Далее →')}
+   </nav>
+   <details class="lesson-outline"><summary>Оглавление урока</summary><ol>${outline}</ol></details>
+  </div>
+  <article class="lesson-slide" aria-labelledby="lesson-slide-title">
+   <h2 id="lesson-slide-title" tabindex="-1">${escape(slide.title)}</h2>
+   ${text.map(paragraph=>`<p>${escape(paragraph)}</p>`).join('')}
+  </article>
+  <div class="document-actions lesson-reader-actions">${practice}${pdf}${sourceLink(lesson.source,'Скачать презентацию')}${lesson.pdf?sourceLink(lesson.pdf,'Скачать PDF'):''}</div>
+ </section>${renderLessonVideos(lesson.id)}`;
+}
 
 function search(query){
  const q=query.toLocaleLowerCase('ru-RU'),results=[];
@@ -35,5 +77,5 @@ function search(query){
  for(const lesson of (M.lessons||[M.lesson]).filter(l=>l.listed!==false))if((lesson.title+' '+lesson.subtitle+' урок '+lesson.id+' тиражирование').toLocaleLowerCase('ru-RU').includes(q))results.push({type:'Презентация · урок '+lesson.id.split('-')[0],title:lesson.title,desc:lesson.subtitle,nav:'sources/lessons/'+lesson.id});
  return results;
 }
-window.PORTAL_MATERIALS_UI={init:helpers=>{H=helpers},standard,renderStandardText,renderLessons,search};
+window.PORTAL_MATERIALS_UI={init:helpers=>{H=helpers},standard,renderStandardText,renderLessons,renderLesson,search};
 })();

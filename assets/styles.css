@@ -207,3 +207,48 @@ button.stat{width:100%;min-width:0;text-align:left;color:inherit;transition:bord
 .case-learning-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0}.case-learning-actions:empty{display:none}
 
 #case-cards .interest-case-list { grid-template-columns: minmax(0, 1fr); }
+
+.lesson-reader { scroll-margin-top: 85px; }
+.lesson-toolbar, .lesson-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lesson-toolbar { justify-content: space-between; }
+.lesson-pagination span { font-size: .9rem; font-weight: 650; }
+.lesson-pagination button:disabled { opacity: .48; cursor: default; }
+.lesson-outline { max-width: 100%; }
+.lesson-outline summary { cursor: pointer; font-weight: 650; }
+.lesson-outline[open] { flex-basis: 100%; }
+.lesson-outline ol {
+  margin: 10px 0 0;
+  padding: 5px;
+  max-height: 18rem;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid #dce5eb;
+  border-radius: 10px;
+}
+.lesson-outline a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+.lesson-outline a:hover, .lesson-outline a[aria-current] { background: #e8f4f8; }
+.lesson-outline a[aria-current] { font-weight: 700; }
+.lesson-slide {
+  margin-top: 16px;
+  padding: clamp(17px, 3vw, 36px);
+  border: 1px solid #dce5eb;
+  border-radius: 15px;
+}
+.lesson-slide h2 { margin: 0 0 16px; }
+.lesson-slide p { max-width: 75ch; white-space: pre-line; line-height: 1.65; }
+.lesson-reader .lesson-reader-actions { margin-bottom: 0; }
+
+@media (max-width: 480px) {
+  .lesson-toolbar { align-items: flex-start; }
+  .lesson-pagination { width: 100%; justify-content: space-between; gap: 6px; }
+}
