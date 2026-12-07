@@ -39,11 +39,99 @@ function renderLessons(expanded=false){
  return `<details class="learning-documents section-card" id="lesson-documents"${expanded?' open':''}><summary>Учебные презентации</summary><div class="sources-list">${rows}</div></details>`;
 }
 
+const lessonPractice={
+ '1':{
+  goal:'Довести первый контакт до понятного для клиента следующего шага.',
+  steps:[
+   'Сверьте запрос и контекст. Если клиент уже обращался, поднимите историю и уточните только то, чего в ней не хватает.',
+   'Дайте ответ по существу. Если вопрос должен принять коллега, передайте ему запрос, детали и обещанный срок.',
+   'Сообщите клиенту, что произойдёт дальше и когда. Зафиксируйте договорённость там, где её увидит следующий сотрудник.',
+  ],
+  situation:'На заявку ответили за три минуты: «Ваш запрос передан». На следующий день клиент звонит снова. Что было нужно сделать при первом обращении?',
+  answer:'Зафиксировать, о чём просил клиент, проверить, кто принял запрос, и сообщить клиенту срок следующего контакта. По записи должно быть понятно, кто продолжает работу и что уже обещано.',
+  practice:['practice/cases/topic/incoming','Разобрать первое обращение'],
+ },
+ '2':{
+  goal:'Передать входящее обращение так, чтобы клиенту не пришлось повторять запрос, а исполнитель принял работу.',
+  steps:[
+   'Найдите клиента и проверьте, ведётся ли уже тот же предмет продажи. Повторный контакт по действующей продаже добавьте в существующий объект.',
+   'Передайте запрос, важные детали, срок клиента и договорённости по подходящему маршруту.',
+   'Получите подтверждение от конкретного исполнителя и зафиксируйте его. При задержке продолжайте контроль и обратитесь к руководителю.',
+  ],
+  situation:'Клиенту нужен расчёт по 1С:УАТ для парка из 60 автомобилей к пятнице. Вы направили письмо в профильную группу, но ответа нет. Что записать в ЕИС и как продолжить?',
+  answer:'Укажите предмет запроса, размер парка, срок расчёта и то, что уже обещали клиенту. Пока исполнитель не подтвердил принятие, отразите фактический статус, выясните, кто возьмёт запрос, и сохраните подтверждение в истории.',
+  practice:['trainer/#handoff','Пройти сквозной кейс передачи'],
+ },
+ '3-advanced':{
+  goal:'Принять обоснованное решение по Лиду и оставить в ЕИС понятную историю.',
+  steps:[
+   'Изучите обращение и историю клиента. Проверьте, не ведётся ли уже тот же предмет продажи.',
+   'Уточните потребность, самостоятельный предмет продажи и следующий шаг с клиентом. Если сведений не хватает, запланируйте уточнение и зафиксируйте его срок.',
+   'Зафиксируйте решение и основание. При положительной квалификации оформите Интерес по подтверждённому предмету. При отклонении укажите причину, подтверждённую фактами.',
+  ],
+  situation:'Клиент просит автоматизировать склад. Пока неясно, какие процессы и склады входят в задачу. Следующий разговор не согласован. Что делать с Лидом?',
+  answer:'Продолжить квалификацию: назначить уточнение, собрать недостающие данные и договориться о следующем действии. Общий интерес клиента к теме сам по себе не даёт основания для положительного решения.',
+  practice:['case/duplicate-found-during-qualification','Разобрать дубль при квалификации'],
+ },
+ '4':{
+  goal:'После контакта обновить Интерес так, чтобы из карточки было понятно состояние сделки и дальнейшее действие.',
+  steps:[
+   'Запишите результат разговора: что изменилось по предмету сделки и о чём договорились с клиентом.',
+   'Сопоставьте факты со стадией и прогнозом. Проверьте, остались ли актуальны состав предложения, сумма и срок.',
+   'Зафиксируйте следующий шаг с ответственным и сроком. При согласованной паузе сохраните причину и дату возврата к работе.',
+  ],
+  situation:'Клиент отложил покупку до следующего квартала и согласился обсудить её снова в начале месяца. В ЕИС всё ещё стоит прогноз закрытия на эту неделю. Что изменить?',
+  answer:'Запишите причину и срок паузы, актуализируйте прогноз по фактам и поставьте задачу связаться с клиентом в согласованный срок. Сохраните у сделки понятный следующий шаг.',
+  practice:['practice/cases/topic/interests','Разобрать кейсы по Интересу'],
+ },
+ '6':{
+  goal:'Подтвердить отклонение фактами и проверить, исправлена ли его причина.',
+  steps:[
+   'Выберите критерий и сопоставьте карточку, записи контактов и задачи с тем, что требуется по стандарту.',
+   'Зафиксируйте объект, доказательство и конкретное расхождение. Если мешает техническое ограничение ЕИС, уточните, где ещё можно подтвердить действие.',
+   'Передайте замечание ответственному и при повторной проверке убедитесь, что исправлено само расхождение.',
+  ],
+  situation:'В карточке пусто поле «Следующий шаг». Менеджер говорит, что договорённость записана в истории взаимодействия. Достаточно ли пустого поля для вывода?',
+  answer:'Откройте взаимодействие и проверьте, что именно договорились сделать, кем и к какому сроку. Зафиксируйте отдельно отсутствие доказательств, проблему оформления или подтверждённое техограничение в зависимости от того, что нашли.',
+  practice:['control','Открыть критерии контроля'],
+ },
+};
+
+function renderLessonPractice(lesson, back){
+ const guide=lessonPractice[lesson.id];
+ const [destination,label]=guide.practice;
+ const action=destination.startsWith('trainer/')
+  ? `<a class="button primary small" href="${destination}">${escape(label)}</a>`
+  : H.button(label,destination,'primary small','puzzle');
+ const firstSlide='sources/lessons/'+lesson.id+'/'+lesson.slides[0].number;
+ return `${back}${H.heading('УЧЕБНЫЕ МАТЕРИАЛЫ',lessonTitle(lesson),escape(guide.goal))}
+ <section class="section-card lesson-practice" aria-labelledby="lesson-actions-title">
+  <h2 id="lesson-actions-title">Что делать в работе</h2>
+  <ol>${guide.steps.map(step=>`<li>${escape(step)}</li>`).join('')}</ol>
+ </section>
+ <section class="section-card lesson-practice" aria-labelledby="lesson-situation-title">
+  <h2 id="lesson-situation-title">Проверьте себя на ситуации</h2>
+  <p>${escape(guide.situation)}</p>
+  <details class="learning-documents"><summary>Посмотреть разбор</summary><p>${escape(guide.answer)}</p></details>
+  <div class="document-actions lesson-reader-actions">${action}</div>
+ </section>
+ ${renderLessonVideos(lesson.id)}
+ <section class="section-card">
+  <h2>Материалы урока</h2>
+  <div class="document-actions">
+   ${sourceLink(lesson.source,'Скачать презентацию')}
+   ${lesson.pdf?sourceLink(lesson.pdf,'Скачать PDF'):''}
+   ${H.button('Текст слайдов',firstSlide,'secondary small','book')}
+  </div>
+ </section>`;
+}
+
 function renderLesson(id, slideNumber){
  // Links to the original lesson 3 slides still use the original deck.
  const lesson=M.lessons.find(item=>item.id===(id==='3'&&!slideNumber?'3-advanced':id));
  const back='<a class="back-link" href="#sources/lessons">'+H.icon('back')+' Все уроки</a>';
  if(!lesson)return back+H.heading('УЧЕБНЫЕ МАТЕРИАЛЫ','Урок не найден','Выберите урок в списке учебных презентаций.');
+ if(!slideNumber&&lessonPractice[lesson.id])return renderLessonPractice(lesson,back);
  const slides=lesson.slides;
  const activeIndex=Math.max(0,slides.findIndex(slide=>slide.number===Number(slideNumber)));
  const slide=slides[activeIndex];
@@ -55,7 +143,7 @@ function renderLesson(id, slideNumber){
  const text=slide.paragraphs.filter(value=>value!==String(slide.number)&&value.trim()!==slide.title.trim());
  const practice=lesson.id==='4'?H.button('Практика по Интересу','practice/cases/topic/interests','primary small','puzzle'):'';
  const pdf=lesson.pdf?`<a class="button secondary small" href="${escape(lesson.pdf)}#page=${slide.number}" target="_blank" rel="noopener">Открыть слайд в PDF ${H.icon('external')}</a>`:'';
- return `${back}${H.heading('УЧЕБНЫЕ МАТЕРИАЛЫ',lessonTitle(lesson),escape(lesson.subtitle))}
+ return `${back} <a class="back-link" href="#sources/lessons/${lesson.id}">К практическому разбору</a>${H.heading('УЧЕБНЫЕ МАТЕРИАЛЫ',lessonTitle(lesson),escape(lesson.subtitle))}
  <section class="section-card lesson-reader" id="lesson-reader" aria-label="Просмотр урока">
   <div class="lesson-toolbar">
    <nav class="lesson-pagination" aria-label="Перелистывание слайдов">
