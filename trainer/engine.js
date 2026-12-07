@@ -1,7 +1,7 @@
-import { roles, sources, voiceCases, voiceCaseTopics } from './data.js?v=7ee75c5b6277';
-import { audioMap } from './audio-map.js?v=7ee75c5b6277';
-import { audioLevels } from './audio-levels.js?v=7ee75c5b6277';
-import { roleCaseViews } from './role-cases.js?v=7ee75c5b6277';
+import { roles, sources, voiceCases, voiceCaseTopics } from './data.js?v=c7f71ae3acf2';
+import { audioMap } from './audio-map.js?v=c7f71ae3acf2';
+import { audioLevels } from './audio-levels.js?v=c7f71ae3acf2';
+import { roleCaseViews } from './role-cases.js?v=c7f71ae3acf2';
 export { roles, sources, voiceCases, voiceCaseTopics };
 const byId = new Map(sources.map(source => [source.id, source]));
 const portalBase = new URL('../', import.meta.url);
