@@ -23,9 +23,29 @@ function renderStandardText(id){
 
 
 function renderLessonVideos(lessonId){
- const videos=(window.PORTAL_VIDEOS||[]).filter(video=>video.lesson===lessonId);
- if(!videos.length)return '';
- return `<section class="section-card"><h3>Фрагменты записи</h3><div class="document-actions">${videos.map(video=>H.button(escape(video.title),'video/'+video.id,'secondary small','video')).join('')}</div></section>`;
+ const {validVideo,durationLabel}=window.PORTAL_VIDEO_UTILS;
+ const clips=(window.PORTAL_VIDEOS||[]).filter(video=>video.lesson===lessonId&&video.src&&validVideo(video));
+ if(!clips.length)return '';
+ const rows=clips.map(clip=>{
+  const duration=durationLabel(clip.duration);
+  const title=escape(clip.title);
+  const details=H.button('Разбор и связанные кейсы','video/'+clip.id,'secondary small','');
+  return `<details class="learning-documents lesson-clip" name="lesson-clips">
+   <summary>${H.icon('video')} ${title}${duration?` · ${duration}`:''}</summary>
+   <p>${escape(clip.description)}</p>
+   <div class="video-player-wrap">
+    <video controls playsinline preload="none" aria-label="${title}" src="${escape(clip.src)}"${clip.poster?` poster="${escape(clip.poster)}"`:''}>
+     ${clip.captions?`<track kind="captions" src="${escape(clip.captions)}" srclang="ru" label="Русские субтитры" default>`:''}
+     Ваш браузер не поддерживает воспроизведение видео.
+    </video>
+   </div>
+   <div class="document-actions lesson-reader-actions">${details}</div>
+  </details>`;
+ }).join('');
+ return `<section class="section-card" aria-label="Фрагменты записи урока"><h2>Фрагменты записи урока</h2>${rows}</section>`;
+}
+function pauseClosedLessonClip(event){
+ if(event.target.matches('.lesson-clip:not([open])'))event.target.querySelector('video').pause();
 }
 function lessonTitle(lesson){
  return escape(lesson.label||'Урок '+lesson.id)+'. '+escape(lesson.title);
@@ -105,6 +125,7 @@ function renderLessonPractice(lesson, back){
   : H.button(label,destination,'primary small','puzzle');
  const firstSlide='sources/lessons/'+lesson.id+'/'+lesson.slides[0].number;
  return `${back}${H.heading('УЧЕБНЫЕ МАТЕРИАЛЫ',lessonTitle(lesson),escape(guide.goal))}
+ ${renderLessonVideos(lesson.id)}
  <section class="section-card lesson-practice" aria-labelledby="lesson-actions-title">
   <h2 id="lesson-actions-title">Что делать в работе</h2>
   <ol>${guide.steps.map(step=>`<li>${escape(step)}</li>`).join('')}</ol>
@@ -115,7 +136,6 @@ function renderLessonPractice(lesson, back){
   <details class="learning-documents"><summary>Посмотреть разбор</summary><p>${escape(guide.answer)}</p></details>
   <div class="document-actions lesson-reader-actions">${action}</div>
  </section>
- ${renderLessonVideos(lesson.id)}
  <section class="section-card">
   <h2>Материалы урока</h2>
   <div class="document-actions">
@@ -165,5 +185,5 @@ function search(query){
  for(const lesson of (M.lessons||[M.lesson]).filter(l=>l.listed!==false))if((lesson.title+' '+lesson.subtitle+' урок '+lesson.id+' тиражирование').toLocaleLowerCase('ru-RU').includes(q))results.push({type:'Презентация · урок '+lesson.id.split('-')[0],title:lesson.title,desc:lesson.subtitle,nav:'sources/lessons/'+lesson.id});
  return results;
 }
-window.PORTAL_MATERIALS_UI={init:helpers=>{H=helpers},standard,renderStandardText,renderLessons,renderLesson,search};
+window.PORTAL_MATERIALS_UI={init:helpers=>{H=helpers;document.addEventListener('toggle',pauseClosedLessonClip,true)},standard,renderStandardText,renderLessons,renderLesson,search};
 })();
