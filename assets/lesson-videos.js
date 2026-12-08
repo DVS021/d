@@ -119,7 +119,8 @@ window.PORTAL_LESSON_VIDEOS = [
       "Для отдельного контакта используйте самостоятельное Взаимодействие, для обзвона участников кампании — «Телемаркетинг»."
     ],
     "caseIds": [
-      "outbound"
+      "outbound",
+      "lesson5-webinar-promised-link"
     ]
   },
   {
@@ -139,7 +140,9 @@ window.PORTAL_LESSON_VIDEOS = [
       "Для попытки без ответа срок фиксации составляет 30 минут. Для очной встречи — 120 минут после её окончания."
     ],
     "caseIds": [
-      "outbound"
+      "outbound",
+      "lesson5-webinar-no-answer",
+      "lesson5-webinar-promised-link"
     ]
   },
   {
@@ -159,7 +162,10 @@ window.PORTAL_LESSON_VIDEOS = [
       "Создавайте Лид при подтверждённом сбытовом сигнале, если по тому же предмету ещё нет действующего объекта."
     ],
     "caseIds": [
-      "outbound"
+      "outbound",
+      "lesson5-webinar-no-answer",
+      "lesson5-webinar-promised-link",
+      "lesson5-webinar-quote-request"
     ]
   },
   {
@@ -179,7 +185,10 @@ window.PORTAL_LESSON_VIDEOS = [
       "Согласие на вебинар и обещанную ссылку отразите по участнику. При новом запросе проверьте, есть ли действующий объект и основание для Лида."
     ],
     "caseIds": [
-      "outbound"
+      "outbound",
+      "lesson5-webinar-no-answer",
+      "lesson5-webinar-promised-link",
+      "lesson5-webinar-quote-request"
     ]
   }
 ];

@@ -2186,6 +2186,60 @@ voiceCases.push(...[
       "manager",
       "controller"
     ]
+  },
+  {
+    "id": "lesson5-webinar-no-answer",
+    "title": "Участник вебинара не ответил",
+    "question": "В кампании по приглашению на вебинар участник не ответил. Сценарий допускает повторную попытку.",
+    "prompt": "Как правильно продолжить работу?",
+    "answer": "Запишите результат «Не ответил» в течение тридцати минут после попытки. Запланируйте повтор по сценарию кампании.",
+    "record": "Исход попытки, время повторного звонка и исполнитель.",
+    "recordLabel": "Важно сохранить",
+    "sources": [
+      "outbound6-no-answer"
+    ],
+    "caseUrl": "index.html#case/lesson5-webinar-no-answer",
+    "roles": [
+      "employee",
+      "manager",
+      "controller"
+    ]
+  },
+  {
+    "id": "lesson5-webinar-promised-link",
+    "title": "Клиент ждёт ссылку, а Интерес открыт по ИТС",
+    "question": "Клиент согласился на вебинар по Документообороту. Вы пообещали прислать ссылку до конца дня. У клиента уже открыт Интерес по информационно-технологическому сопровождению.",
+    "prompt": "Как правильно продолжить работу?",
+    "answer": "Сохраните согласие и задачу на отправку ссылки по участнику кампании. Действующий Интерес относится к другому предмету.",
+    "record": "Согласие на участие, отправка ссылки до конца дня и исполнитель.",
+    "recordLabel": "Важно сохранить",
+    "sources": [
+      "outbound6-webinar-link"
+    ],
+    "caseUrl": "index.html#case/lesson5-webinar-promised-link",
+    "roles": [
+      "employee",
+      "manager",
+      "controller"
+    ]
+  },
+  {
+    "id": "lesson5-webinar-quote-request",
+    "title": "Участник обзвона попросил расчёт",
+    "question": "Во время обзвона участник попросил расчёт стоимости Документооборота для своей компании. По этому предмету действующих Лида или Интереса нет.",
+    "prompt": "Как правильно продолжить работу?",
+    "answer": "Зафиксируйте коммерческий запрос, создайте Лид и свяжите его с кампанией. Уточните данные для расчёта и согласуйте следующий шаг.",
+    "record": "Запрос на расчёт, связь с «Телемаркетингом», ответственный и срок следующего контакта.",
+    "recordLabel": "Важно сохранить",
+    "sources": [
+      "outbound6-new-signal"
+    ],
+    "caseUrl": "index.html#case/lesson5-webinar-quote-request",
+    "roles": [
+      "employee",
+      "manager",
+      "controller"
+    ]
   }
 ]);
 const syncedPracticeSources=[
@@ -2944,6 +2998,27 @@ const syncedPracticeSources=[
     "title": "Стандарт №5 · Выручка по актуальному предложению",
     "text": "До перехода на стадию 60% ожидаемая выручка должна иметь обоснованное числовое значение и соответствовать актуальной версии коммерческого предложения.",
     "reference": "index.html#standard/5/text/std-5-block-078"
+  },
+  {
+    "id": "outbound6-no-answer",
+    "type": "portal_rule",
+    "title": "Урок 5 · Попытка без ответа",
+    "text": "Запишите исход попытки без ответа. Срок фиксации — 30 минут после окончания попытки. Если предусмотрен повтор, назначьте время и исполнителя по сценарию кампании.",
+    "reference": "index.html#practice/cases/rule/outbound6-no-answer"
+  },
+  {
+    "id": "outbound6-webinar-link",
+    "type": "portal_rule",
+    "title": "Урок 5 · Договорённость по участнику кампании",
+    "text": "Сохраните итог по участнику в «Телемаркетинге». Если клиент ждёт ссылку, запишите договорённость и назначьте действие, срок и исполнителя. Действующий Интерес по другому предмету не заменяет результат по участнику.",
+    "reference": "index.html#practice/cases/rule/outbound6-webinar-link"
+  },
+  {
+    "id": "outbound6-new-signal",
+    "type": "portal_rule",
+    "title": "Урок 5 · Новый запрос по итогам обзвона",
+    "text": "Проверьте, есть ли действующий Лид или Интерес по тому же предмету. Если объекта нет и есть основание для Лида по Стандарту №4, создайте Лид и свяжите его с документом «Телемаркетинг». Сохраните итог по участнику.",
+    "reference": "index.html#practice/cases/rule/outbound6-new-signal"
   }
 ];
 for(const source of syncedPracticeSources){const existing=sources.find(s=>s.id===source.id);if(existing)Object.assign(existing,source);else sources.push(source)}
@@ -3043,6 +3118,15 @@ export const voiceCaseTopics=[
       "messenger-contact-not-recorded",
       "correction-needs-recheck",
       "manager-review-interest-funnel"
+    ]
+  },
+  {
+    "id": "outbound-lesson5",
+    "title": "Исходящие взаимодействия",
+    "caseIds": [
+      "lesson5-webinar-no-answer",
+      "lesson5-webinar-promised-link",
+      "lesson5-webinar-quote-request"
     ]
   }
 ];
