@@ -36,6 +36,21 @@ def standard(number, source):
         nums = {n.get(W + 'numId'): n for n in numbering.findall('w:num', NS)}
         counters = {}
         blocks = []
+        # Standard 6's Word styles contain several body paragraphs marked as headings.
+        # Its checked TOC is authoritative for the web reader's heading structure.
+        toc_headings = {}
+        if number == 6:
+            for p in document.findall('.//w:sdt//w:p', NS):
+                link = p.find('w:hyperlink', NS)
+                if link is None:
+                    continue
+                fragments = [t.text or '' for t in link.findall('.//w:t', NS)]
+                style = styles.get(val(p.find('w:pPr/w:pStyle', NS)))
+                style_name = val(style.find('w:name', NS), '') if style is not None else ''
+                match = re.fullmatch(r'TOC (\d)', style_name, re.I)
+                if len(fragments) >= 2 and match:
+                    toc_headings[''.join(fragments[:-1]).strip()] = int(match[1]) + 1
+            assert len(toc_headings) == 23, 'Unexpected Standard 6 TOC'
 
         def properties(paragraph, name):
             own = paragraph.find('w:pPr/' + name, NS)
@@ -93,7 +108,10 @@ def standard(number, source):
             if content:
                 block = {'type': 'paragraph', 'text': content, **list_marker(p)}
                 heading = re.fullmatch(r'Heading (\d)', style_name, re.I)
-                if heading:
+                if number == 6:
+                    if content in toc_headings:
+                        block.update(type='heading', level=toc_headings[content])
+                elif heading:
                     level = int(heading[1])
                     block.update(type='heading', level=max(2, level - (1 if number == 3 else 0)))
                 result.append(block)
@@ -133,7 +151,7 @@ def standard(number, source):
         blocks[0]['type'] = 'title'
         for index, block in enumerate(blocks):
             block['id'] = f'std-{number}-block-{index:03}'
-        return {'id': number, 'title': blocks[0]['text'], 'edition': 'Редакция 2 от ' + {4:'23.09.2026',5:'25.09.2026'}.get(number,'18.09.2026'),
+        return {'id': number, 'title': blocks[0]['text'], 'edition': 'Редакция 2 от ' + {4:'23.09.2026',5:'25.09.2026',6:'28.09.2026'}.get(number,'18.09.2026'),
                 'source': source, 'blocks': blocks}
 
 
@@ -183,10 +201,10 @@ def lesson(number=1):
 
 
 if __name__ == '__main__':
-    sources = ['documents/glossary-v2.docx', 'documents/standard-2-v2.docx', 'documents/standard-3-v2.docx', 'documents/standard-4-v2.docx', 'documents/standard-5-v2.docx']
+    sources = ['documents/glossary-v2.docx', 'documents/standard-2-v2.docx', 'documents/standard-3-v2.docx', 'documents/standard-4-v2.docx', 'documents/standard-5-v2.docx', 'documents/standard-6-v2.docx']
     lessons = [lesson(1), lesson(2), lesson(3), lesson('3-advanced'), lesson(4), lesson(5), lesson(6)]
     materials = {'standards': [standard(n, source) for n, source in enumerate(sources, 1)],
                  'lesson': lessons[0], 'lessons': lessons}
     serialized = json.dumps(materials, ensure_ascii=False, indent=2).replace('<', '\\u003c')
     (ROOT / 'assets/materials.js').write_text('// Generated from the supplied final originals by scripts/import-materials.py.\nwindow.PORTAL_MATERIALS = ' + serialized + ';\n')
-    print('Imported full standards 1–5 and lesson presentations 1–6')
+    print('Imported full standards 1–6 and lesson presentations 1–6')

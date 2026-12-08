@@ -102,7 +102,7 @@ def published_paragraphs(blocks):
     return result
 
 
-assert [doc['id'] for doc in materials['standards']] == [1, 2, 3, 4, 5]
+assert [doc['id'] for doc in materials['standards']] == [1, 2, 3, 4, 5, 6]
 for doc in materials['standards']:
     with ZipFile(root / doc['source']) as archive:
         document = ET.fromstring(archive.read('word/document.xml'))
@@ -121,6 +121,11 @@ for doc in materials['standards']:
         assert original == published_paragraphs(doc['blocks']), f"Full standard {doc['id']} differs from original"
         images = [b for b in doc['blocks'] if b['type'] == 'image']
         media = [name for name in archive.namelist() if name.startswith('word/media/')]
+        if doc['id'] == 6:
+            # Word can keep unused image parts; only embedded drawings are published.
+            rels = {r.get('Id'): r.get('Target') for r in ET.fromstring(archive.read('word/_rels/document.xml.rels'))}
+            embed = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed'
+            media = ['word/' + rels[d.get(embed)] for d in document.findall('.//a:blip', a) if d.get(embed) in rels]
         assert len(images) == len(media)
         for image in images:
             name = Path(image['src']).name.split(f"standard-{doc['id']}-", 1)[1]
