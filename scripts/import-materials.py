@@ -138,7 +138,7 @@ def standard(number, source):
 
 
 def lesson(number=1):
-    stem = {1:'lesson-1-why-standards',2:'lesson-2-routing',3:'lesson-3-lead','3-advanced':'lesson-3-lead-advanced',4:'lesson-4-interest-funnel',6:'lesson-6-standards-control'}[number]
+    stem = {1:'lesson-1-why-standards',2:'lesson-2-routing',3:'lesson-3-lead','3-advanced':'lesson-3-lead-advanced',4:'lesson-4-interest-funnel',5:'lesson-5-outbound-interactions',6:'lesson-6-standards-control'}[number]
     with ZipFile(ROOT / f'documents/{stem}.pptx') as archive:
         # Follow presentation relationships, not the order of filenames in ZIP.
         relationships = {r.get('Id'): r.get('Target') for r in
@@ -153,6 +153,10 @@ def lesson(number=1):
             paragraphs = [p for p in paragraphs if p.strip()]
             title = paragraphs[0] if i == 1 or number == 6 else next(
                 (p for p in paragraphs[1:] if not p.isdigit()), paragraphs[0])
+            if number == 5:
+                title = paragraphs[1] if len(paragraphs) > 1 and paragraphs[0].isupper() else paragraphs[0]
+                if i == 1:
+                    title = 'Исходящие взаимодействия с клиентом'
             slides.append({'number': i, 'title': title, 'paragraphs': paragraphs,
                            'sourceSlide': name})
         result = {'id': str(number),
@@ -167,6 +171,9 @@ def lesson(number=1):
         if number == 4:
             result.update(title='Интерес и воронка продаж',
                           subtitle='Как вести конкретную сделку: факты, стадия, следующий шаг и результат', label='Урок 4')
+        if number == 5:
+            result.update(title='Исходящие взаимодействия с клиентом',
+                          subtitle='Стандарт №6 · как запланировать исходящий контакт и зафиксировать результат', label='Урок 5')
         if number == 6:
             result.update(title='Контроль за соблюдением требований стандартов продаж СМБ',
                           subtitle='Анна Бунова · контроль на фактах и диагностические критерии', label='Урок 6')
@@ -177,9 +184,9 @@ def lesson(number=1):
 
 if __name__ == '__main__':
     sources = ['documents/glossary-v2.docx', 'documents/standard-2-v2.docx', 'documents/standard-3-v2.docx', 'documents/standard-4-v2.docx', 'documents/standard-5-v2.docx']
-    lessons = [lesson(1), lesson(2), lesson(3), lesson('3-advanced'), lesson(4), lesson(6)]
+    lessons = [lesson(1), lesson(2), lesson(3), lesson('3-advanced'), lesson(4), lesson(5), lesson(6)]
     materials = {'standards': [standard(n, source) for n, source in enumerate(sources, 1)],
                  'lesson': lessons[0], 'lessons': lessons}
     serialized = json.dumps(materials, ensure_ascii=False, indent=2).replace('<', '\\u003c')
     (ROOT / 'assets/materials.js').write_text('// Generated from the supplied final originals by scripts/import-materials.py.\nwindow.PORTAL_MATERIALS = ' + serialized + ';\n')
-    print('Imported full standards 1–5 and lesson presentations 1–4 and 6')
+    print('Imported full standards 1–5 and lesson presentations 1–6')
