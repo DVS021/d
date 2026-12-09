@@ -178,6 +178,23 @@ function referenceNavigation(){
 }
 function renderEisTools(){
  return `${heading('СПРАВОЧНИК','Инструменты ЕИС','Практические инструкции по работе в ЕИС.')}
+ <div class="reference-grid">
+  <article class="card reference-entry">
+   <h2>Телемаркетинг</h2>
+   <p>Как подготовить обзвон участников кампании и зафиксировать результат по каждому участнику.</p>
+   <div class="reference-documents">
+    ${button('Как провести обзвон','video/lesson-5-telemarketing')}
+    ${button('Как зафиксировать результат','video/standard-6-telemarketing-result')}
+   </div>
+  </article>
+  <article class="card reference-entry">
+   <h2>Поручение</h2>
+   <p>Как поставить индивидуальную задачу по клиенту, назначить исполнителя и срок.</p>
+   <div class="reference-documents">
+    ${button('Как создать Поручение','video/standard-6-client-task')}
+   </div>
+  </article>
+ </div>
  <section class="section-card">
   <h2>Как настроить доску Интересов в АРМ «Канбан»</h2>
   <p>Посмотри, как меняется доска после отбора по исполнителю и как настроить такой отбор в ЕИС.</p>
@@ -192,7 +209,7 @@ function renderEisTools(){
   </ol>
  </section>`;
 }
-function renderReference(){return `${heading('БЫСТРАЯ СПРАВКА','Справочник','Определения, наглядные схемы и памятки для ежедневной работы.')}<div class="reference-grid">${[['glossary','Глоссарий','Найдите точное определение термина.','layers'],['visuals','Схемы','Посмотрите маршрут обращения, движение Лида и Интереса.','route'],['memos','Памятки','Откройте краткие правила стандартов №1–6.','clipboard'],['reference/eis-tools','Инструменты ЕИС','Посмотрите, как настроить доску Интересов в АРМ «Канбан».','video']].map(([nav,title,body,i])=>`<button class="card reference-entry" data-nav="${nav}">${icon(i)}<h2>${title}</h2><p>${body}</p><span>Открыть ${icon('arrow')}</span></button>`).join('')}</div><div class="reference-documents">${button('Полные стандарты','catalog')}${button('Скачать документы','sources')}</div>`;}
+function renderReference(){return `${heading('БЫСТРАЯ СПРАВКА','Справочник','Определения, наглядные схемы и памятки для ежедневной работы.')}<div class="reference-grid">${[['glossary','Глоссарий','Найдите точное определение термина.','layers'],['visuals','Схемы','Посмотрите маршрут обращения, движение Лида и Интереса.','route'],['memos','Памятки','Откройте краткие правила стандартов №1–6.','clipboard'],['reference/eis-tools','Инструменты ЕИС','Канбан, Телемаркетинг и Поручения — короткие инструкции.','video']].map(([nav,title,body,i])=>`<button class="card reference-entry" data-nav="${nav}">${icon(i)}<h2>${title}</h2><p>${body}</p><span>Открыть ${icon('arrow')}</span></button>`).join('')}</div><div class="reference-documents">${button('Полные стандарты','catalog')}${button('Скачать документы','sources')}</div>`;}
 function learningNavigation(){const route=parseRoute(),page=route.split('/')[0],assessment=page==='quiz'||/^study\/(assessment|checks)$/.test(route)||/^study\/[^/]+\/check$/.test(route);return sectionNavigation('Моё обучение',[['study','Маршрут',page==='study'&&!assessment],['study/assessment','Проверь себя',assessment],['trainer','Тренер',page==='trainer'],['sources/lessons','Уроки',route.startsWith('sources/lessons')]]);}
 function renderAssessments(){return `${heading('МОЁ ОБУЧЕНИЕ','Проверь себя','Выберите проверку по действующим правилам или прежний учебный вариант.')}<section class="assessment-current"><h2>По действующим стандартам</h2><p>Короткие проверки входят в ваш учебный маршрут.</p><div class="assessment-grid">${study.route(role).map(m=>{const s=study.status(m,role);return `<article class="card"><h3>${esc(m.title)}</h3><p>Три вопроса · ${s.last?s.last.score+' из 3':'ещё не пройдено'}</p>${button('Открыть проверку','study/'+m.id+'/check')}</article>`}).join('')}</div></section><section class="assessment-previous"><h2>Прежние учебные тесты · редакция 1</h2><p>Сохранены все варианты и ваши ответы. При расхождении с тестом применяйте действующий текст стандарта.</p>${renderQuiz(null,null,true)}</section>`;}
 function answerCase(id){return D.cases.find(c=>c.id===id);}
