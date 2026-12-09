@@ -44,6 +44,33 @@ const modules=[
    q('qualification-budget','Потребность подтверждена, следующий разговор согласован. Бюджет пока не назван. Достаточно ли этого для отклонения?',['Нет: уточняйте сведения и проверяйте условия квалификации','Да: без бюджета продажа невозможна','Нужно сразу создать Интерес без проверки условий'],0,'Неизвестный бюджет сам по себе не является причиной отклонения и не заменяет проверку условий квалификации.',[ref(4,49),ref(4,102)]),
    q('qualification-competence','Текущий офис не оказывает нужную услугу, но в компании есть профильная команда. Квалификация ещё не завершена. Что требуется?',['Отклонить: офис не может выполнить запрос','Попросить клиента обратиться заново','Передать существующий Лид с контекстом и следующим шагом'],2,'Отсутствие компетенции текущего владельца не является основанием для отклонения, если запрос может выполнить другая команда компании.',[ref(4,97),ref(4,105),ref(4,108)]),
    q('qualification-late-refusal','Лид положительно квалифицирован и создан Интерес. Позже клиент отказался покупать. Нужно ли сделать Лид отклонённым?',['Да, любой последующий отказ меняет квалификацию','Нет: отказ отражают в связанном Интересe','Нужно создать ещё один Лид для отказа'],1,'Поздний отказ относится к связанному Интересу. Результат положительной квалификации Лида не меняется на «Отклонён».',[ref(4,103)])
+  ]},
+ {id:'interest-stages',title:'Интерес: 90%, 100% и закрытие',standard:5,minutes:'7–10',lesson:'4',
+  roles:['general','employee','controller','manager'],video:'lesson-4-invoice-stage',
+  focus:{
+   general:'Выберите стадию по фактам сделки и определите, когда можно закрыть Интерес.',
+   employee:'Отразите в ЕИС фактическую стадию и сохраните следующий шаг, пока сделка в работе.',
+   controller:'Проверьте основания для смены стадии и закрытия Интереса.',
+   manager:'Разберите с сотрудником, какие факты подтверждают стадию и когда ещё рано закрывать Интерес.'
+  },
+  guide:[
+   ['На 90% клиент согласился на сделку, условия зафиксированы, необходимые документы подготовлены или направлены. Укажите ожидаемую дату оплаты и следующий шаг.',ref(5,180)],
+   ['На 100% выполнены применимые условия начала исполнения либо исполнение уже начато.',ref(5,186)],
+   ['Интерес закрывают, когда достигнут коммерческий результат, выполнены применимые обязательства и дальнейшая коммерческая работа по этому предмету не требуется.',ref(5,199)]
+  ],
+  cases:Object.fromEntries(['general','employee','controller','manager'].map(role=>[
+   role,['invoice-agreed-not-paid','paid-but-interest-not-finished']
+  ])),
+  questions:[
+   q('interest-stages-awaiting-payment','Клиент согласовал сделку, счёт отправлен. Обязательная предоплата ещё не поступила, работы не начаты. Что указать в ЕИС?',
+    ['100% и план запуска работ','90%, ожидаемую дату оплаты и следующий шаг','Закрыть Интерес после отправки счёта'],1,
+    'Согласие клиента и отправленный счёт подтверждают 90%. Пока обязательная предоплата не поступила, сохраните ожидаемую дату платежа и следующий шаг.',[ref(5,180),ref(5,185)]),
+   q('interest-stages-postpayment','Договор с постоплатой подписан. Все условия начала исполнения выполнены, команда уже оказывает услуги. Какую стадию выбрать?',
+    ['100% — Выполнение договора','90% до поступления оплаты','Закрыть Интерес сразу после начала работ'],0,
+    'При постоплате отсутствие платежа не мешает поставить 100%, если применимые условия начала исполнения выполнены и исполнение началось.',[ref(5,186),ref(5,190)]),
+   q('interest-stages-closing','Сделка на 100%, оплата получена. Согласованные работы ещё продолжаются. Что сделать с Интересом?',
+    ['Закрыть: полная оплата подтверждает завершение','Вернуть на 90% до окончания работ','Оставить на 100% и продолжать работу до выполнения применимых обязательств'],2,
+    '100% обозначает стадию исполнения. Для закрытия нужен достигнутый коммерческий результат и выполнение применимых обязательств.',[ref(5,141),ref(5,199)])
   ]}
 ];
 // Resource URLs change in offline exports; only learning content versions progress.
@@ -73,10 +100,10 @@ function create({data,materials,storage,now=()=>Date.now(),legacyRead={},legacyB
    clean.quizLog.push({id:e.id,moduleId:m.id,version:e.version,answers,at:e.at,role:e.role,score});}
   for(const e of Array.isArray(input.questionLog)?input.questionLog:[]){const m=byId.get(e?.moduleId),q=m?.questions.find(q=>q.id===e.questionId);if(!q||!stamp(e.at)||!validVersion(e.version)||!Number.isInteger(e.answer)||!q.options[e.answer]||!roles.includes(e.role)||typeof e.id!=='string'||e.id.length>100)continue;clean.questionLog.push({id:e.id,moduleId:m.id,questionId:q.id,answer:e.answer,correct:e.version===version(m)?e.answer===q.correct:!!e.correct,version:e.version,at:e.at,role:e.role});}
   for(const m of modules){const d=input.drafts?.[m.id];if(!d||d.version!==version(m)||!stamp(d.at))continue;const answers={};for(const q of m.questions)if(Number.isInteger(d.answers?.[q.id])&&q.options[d.answers[q.id]])answers[q.id]=d.answers[q.id];clean.drafts[m.id]={version:d.version,answers,at:d.at,submittedId:clean.quizLog.some(e=>e.id===d.submittedId)?d.submittedId:null};}
-  for(const key of Array.isArray(input.bookmarks)?input.bookmarks:[]){if(typeof key!=='string'||!/^(case\/[a-z0-9-]+|memo\/[1-6]|standard\/[1-4])$/.test(key))continue;const[k,id]=key.split('/');if(k==='case'&&cases.has(id)||k==='memo'&&/^[1-6]$/.test(id)||k==='standard'&&materials.standards.some(s=>String(s.id)===id))clean.bookmarks.push(k+'/'+id);}
+  for(const key of Array.isArray(input.bookmarks)?input.bookmarks:[]){if(typeof key!=='string'||!/^(case\/[a-z0-9-]+|memo\/[1-6]|standard\/[1-5])$/.test(key))continue;const[k,id]=key.split('/');if(k==='case'&&cases.has(id)||k==='memo'&&/^[1-6]$/.test(id)||k==='standard'&&materials.standards.some(s=>String(s.id)===id))clean.bookmarks.push(k+'/'+id);}
   clean.bookmarks=[...new Set(clean.bookmarks)].slice(0,200);
   for(const role of roles){const m=byId.get(input.active?.[role]);if(m&&(!m.roles||m.roles.includes(role)))clean.active[role]=m.id;
-   const r=input.resume?.[role];if(r&&typeof r.route==='string'&&r.route.length<200&&/^(standard\/[1-4](?:\/text\/std-[1-4]-block-\d{3})?|memo\/[1-6]|sources\/lessons\/[123](?:-advanced)?(?:\/\d{1,2})?)$/.test(r.route)&&stamp(r.at))clean.resume[role]={route:r.route,at:r.at};}
+   const r=input.resume?.[role];if(r&&typeof r.route==='string'&&r.route.length<200&&/^(standard\/[1-5](?:\/text\/std-[1-5]-block-\d{3})?|memo\/[1-6]|sources\/lessons\/[1-4](?:-advanced)?(?:\/\d{1,2})?)$/.test(r.route)&&stamp(r.at))clean.resume[role]={route:r.route,at:r.at};}
   clean.caseLog=prune(clean.caseLog,5000,e=>e.caseId);clean.quizLog=prune(clean.quizLog,500,e=>e.moduleId);clean.questionLog=prune(clean.questionLog,5000,e=>e.questionId);return clean;
  }
  function prune(log,limit,key){const unique=[...new Map(log.map(e=>[e.id,e])).values()].sort((a,b)=>a.at-b.at);if(unique.length<=limit)return unique;const latest=new Map(unique.map(e=>[key(e),e]));return[...new Map([...unique.slice(-(limit-latest.size)),...latest.values()].map(e=>[e.id,e])).values()].sort((a,b)=>a.at-b.at);}
