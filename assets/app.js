@@ -180,9 +180,9 @@ function renderEisTools(){
  return `${heading('СПРАВОЧНИК','Инструменты ЕИС','Практические инструкции по работе в ЕИС.')}
  <section class="section-card">
   <h2>Как настроить доску Интересов в АРМ «Канбан»</h2>
-  <p>Посмотри, как выбрать Интересы для доски, добавить быстрый отбор и настроить колонки.</p>
-  <div class="video-player-wrap"><video id="case-video" controls playsinline preload="metadata" aria-label="Настройка доски Интересов в АРМ Канбан" src="media/guides/arm-kanban-eis.mp4"><a href="media/guides/arm-kanban-eis.mp4">Открыть видео</a></video></div>
-  <p id="video-error" class="note-panel" role="status" hidden>Не удалось воспроизвести видео. <a href="media/guides/arm-kanban-eis.mp4">Открыть отдельно</a></p>
+  <p>Посмотри, как меняется доска после отбора по исполнителю и как настроить такой отбор в ЕИС.</p>
+  <div class="video-player-wrap"><video id="case-video" controls playsinline preload="metadata" aria-label="Настройка доски Интересов в АРМ Канбан" src="media/guides/arm-kanban-eis.mp4?v=41d6c7b9"><a href="media/guides/arm-kanban-eis.mp4?v=41d6c7b9">Открыть видео</a></video></div>
+  <p id="video-error" class="note-panel" role="status" hidden>Не удалось воспроизвести видео. <a href="media/guides/arm-kanban-eis.mp4?v=41d6c7b9">Открыть отдельно</a></p>
   <h3>Коротко по шагам</h3>
   <ol>
    <li>На вкладке «Фильтры» выбери «Интерес (Документ)», укажи воронку, при необходимости — филиал и состояния.</li>
