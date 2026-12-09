@@ -168,8 +168,31 @@ function renderHome(){
  <section class="portal-entry-section" aria-label="Как использовать сайт"><div class="portal-entries">${entries.map(([nav,title,body,i])=>`<button class="card portal-entry" data-nav="${nav}">${icon(i)}<span><strong>${title}</strong><span>${body}</span></span>${icon('arrow')}</button>`).join('')}</div></section>`;
 }
 
-function referenceNavigation(){const route=parseRoute().split('/')[0];return sectionNavigation('Справочник',[['reference','Обзор',route==='reference'],['glossary','Глоссарий',route==='glossary'],['visuals','Схемы',route==='visuals'],['memos','Памятки',['memos','memo'].includes(route)]]);}
-function renderReference(){return `${heading('БЫСТРАЯ СПРАВКА','Справочник','Определения, наглядные схемы и памятки для ежедневной работы.')}<div class="reference-grid">${[['glossary','Глоссарий','Найдите точное определение термина.','layers'],['visuals','Схемы','Посмотрите маршрут обращения, движение Лида и Интереса.','route'],['memos','Памятки','Откройте краткие правила стандартов №1–6.','clipboard']].map(([nav,title,body,i])=>`<button class="card reference-entry" data-nav="${nav}">${icon(i)}<h2>${title}</h2><p>${body}</p><span>Открыть ${icon('arrow')}</span></button>`).join('')}</div><div class="reference-documents">${button('Полные стандарты','catalog')}${button('Скачать документы','sources')}</div>`;}
+function referenceNavigation(){
+ const path=parseRoute(),page=path.split('/')[0];
+ return sectionNavigation('Справочник',[
+  ['reference','Обзор',path==='reference'],['glossary','Глоссарий',page==='glossary'],
+  ['visuals','Схемы',page==='visuals'],['memos','Памятки',['memos','memo'].includes(page)],
+  ['reference/eis-tools','Инструменты ЕИС',path==='reference/eis-tools']
+ ]);
+}
+function renderEisTools(){
+ return `${heading('СПРАВОЧНИК','Инструменты ЕИС','Практические инструкции по работе в ЕИС.')}
+ <section class="section-card">
+  <h2>Как настроить доску Интересов в АРМ «Канбан»</h2>
+  <p>Посмотри, как выбрать Интересы для доски, добавить быстрый отбор и настроить колонки.</p>
+  <div class="video-player-wrap"><video id="case-video" controls playsinline preload="metadata" aria-label="Настройка доски Интересов в АРМ Канбан" src="media/guides/arm-kanban-eis.mp4"><a href="media/guides/arm-kanban-eis.mp4">Открыть видео</a></video></div>
+  <p id="video-error" class="note-panel" role="status" hidden>Не удалось воспроизвести видео. <a href="media/guides/arm-kanban-eis.mp4">Открыть отдельно</a></p>
+  <h3>Коротко по шагам</h3>
+  <ol>
+   <li>На вкладке «Фильтры» выбери «Интерес (Документ)», укажи воронку, при необходимости — филиал и состояния.</li>
+   <li>На вкладке «Быстрые отборы» добавь нужное поле, например «Исполнитель», и выбери сравнение «Равно».</li>
+   <li>На вкладке «Колонки» открой нужную колонку и укажи состояния Интересов, которые в неё попадут.</li>
+   <li>Сохрани настройки. Если нужно, обнови карточки и проверь отбор на доске.</li>
+  </ol>
+ </section>`;
+}
+function renderReference(){return `${heading('БЫСТРАЯ СПРАВКА','Справочник','Определения, наглядные схемы и памятки для ежедневной работы.')}<div class="reference-grid">${[['glossary','Глоссарий','Найдите точное определение термина.','layers'],['visuals','Схемы','Посмотрите маршрут обращения, движение Лида и Интереса.','route'],['memos','Памятки','Откройте краткие правила стандартов №1–6.','clipboard'],['reference/eis-tools','Инструменты ЕИС','Посмотрите, как настроить доску Интересов в АРМ «Канбан».','video']].map(([nav,title,body,i])=>`<button class="card reference-entry" data-nav="${nav}">${icon(i)}<h2>${title}</h2><p>${body}</p><span>Открыть ${icon('arrow')}</span></button>`).join('')}</div><div class="reference-documents">${button('Полные стандарты','catalog')}${button('Скачать документы','sources')}</div>`;}
 function learningNavigation(){const route=parseRoute(),page=route.split('/')[0],assessment=page==='quiz'||/^study\/(assessment|checks)$/.test(route)||/^study\/[^/]+\/check$/.test(route);return sectionNavigation('Моё обучение',[['study','Маршрут',page==='study'&&!assessment],['study/assessment','Проверь себя',assessment],['trainer','Тренер',page==='trainer'],['sources/lessons','Уроки',route.startsWith('sources/lessons')]]);}
 function renderAssessments(){return `${heading('МОЁ ОБУЧЕНИЕ','Проверь себя','Выберите проверку по действующим правилам или прежний учебный вариант.')}<section class="assessment-current"><h2>По действующим стандартам</h2><p>Короткие проверки входят в ваш учебный маршрут.</p><div class="assessment-grid">${study.route(role).map(m=>{const s=study.status(m,role);return `<article class="card"><h3>${esc(m.title)}</h3><p>Три вопроса · ${s.last?s.last.score+' из 3':'ещё не пройдено'}</p>${button('Открыть проверку','study/'+m.id+'/check')}</article>`}).join('')}</div></section><section class="assessment-previous"><h2>Прежние учебные тесты · редакция 1</h2><p>Сохранены все варианты и ваши ответы. При расхождении с тестом применяйте действующий текст стандарта.</p>${renderQuiz(null,null,true)}</section>`;}
 function answerCase(id){return D.cases.find(c=>c.id===id);}
@@ -399,7 +422,7 @@ function render(){
  switch(parts[0]){
  case 'home':html=renderHome();break;
  case 'study':html=arg==='assessment'?renderAssessments():arg?SU.renderPage(arg,parts[2],parts[3]):SU.renderHome();break;
- case 'reference':html=renderReference();break;
+ case 'reference':html=arg==='eis-tools'?renderEisTools():renderReference();break;
  case 'answer':html=renderAnswer(arg);break;
  case 'catalog':html=renderCatalog();break;
  case 'standard':html=renderDetail(arg,parts[2]);break;
@@ -432,7 +455,7 @@ function render(){
  if(state.page==='catalog')fillCatalog();LU.afterRender(state.page);
  if(state.page==='catalog'&&arg&&/^\d+(?:-\d+)*$/.test(arg)){const selected=arg.split('-').map(Number).filter(id=>id>=1&&id<=D.standards.length),targets=selected.map(id=>document.querySelector('[data-standard="'+id+'"]')).filter(Boolean);requestAnimationFrame(()=>{targets.forEach(card=>card.classList.add('catalog-highlight'));targets[0]?.scrollIntoView({block:'center',behavior:'instant'})})}
  if(state.page==='practice'&&arg==='videos'){fillVideos();connectVideo()}
- if(state.page==='video')connectVideo();updateProgress();
+ if(state.page==='video'||route==='reference/eis-tools')connectVideo();updateProgress();
  if(['standard','memo'].includes(state.page)&&parts[2]==='text'&&parts[3])requestAnimationFrame(()=>{const target=document.getElementById(parts[3]);if(target){target.classList.add('practice-rule-target');target.scrollIntoView({block:'start',behavior:'instant'})}});
  if(state.page==='control'&&arg)requestAnimationFrame(()=>{const target=document.getElementById('control-'+arg);if(target){target.classList.add('control-focused');target.scrollIntoView({block:'start',behavior:'instant'})}});
  if(state.page==='visuals'&&arg)requestAnimationFrame(()=>document.getElementById(arg)?.scrollIntoView({block:'start',behavior:'instant'}));

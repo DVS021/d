@@ -54,9 +54,12 @@ const mediaTypes = { mp3: 'audio/mpeg', mp4: 'video/mp4', webm: 'video/webm', og
 async function serveMedia(req, res, pathname, rootDirectory) {
   let decoded;
   try { decoded = decodeURIComponent(pathname); } catch { return false; }
-  const match = decoded.match(/^\/media\/(videos|standards|lessons\/lesson-1)\/([^/\\\x00-\x1f\x7f]+)\.(mp4|webm|ogv|jpg|jpeg|png|webp|vtt)$/i)
+  const match = decoded.match(/^\/media\/(videos|guides|standards|lessons\/lesson-1)\/([^/\\\x00-\x1f\x7f]+)\.(mp4|webm|ogv|jpg|jpeg|png|webp|vtt)$/i)
     || decoded.match(/^\/(trainer\/audio)\/([a-f0-9]{16})\.(mp3)$/);
-  if (!match || match[2].startsWith('.') || (!['videos', 'trainer/audio'].includes(match[1]) && !/^(jpg|jpeg|png|webp)$/i.test(match[3]))) return false;
+  if (!match || match[2].startsWith('.')) return false;
+  const [, group, , extension] = match;
+  if (group === 'guides' && extension.toLowerCase() !== 'mp4') return false;
+  if (!['videos', 'guides', 'trainer/audio'].includes(group) && !/^(jpg|jpeg|png|webp)$/i.test(extension)) return false;
   try {
     const file = await realpath(resolve(rootDirectory, decoded.slice(1)));
     const directory = resolve(rootDirectory, match[1] === 'trainer/audio' ? match[1] : 'media/' + match[1]) + '/';
