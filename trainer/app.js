@@ -1,5 +1,5 @@
-import { guidedTurn, roles, voiceCases, voiceCaseTopics } from './engine.js?v=906b6dab9165';
-import { initHandoff } from './handoff.js?v=906b6dab9165';
+import { guidedTurn, roles, voiceCases, voiceCaseTopics } from './engine.js?v=dbcccfd873fe';
+import { initHandoff } from './handoff.js?v=dbcccfd873fe';
 
 const $ = id => document.getElementById(id);
 initHandoff($('handoff'));

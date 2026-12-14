@@ -399,11 +399,41 @@ function renderTestResult(v,p){const correct=testScore(v,p),maximum=correct+2,pa
 function renderTestReview(v,p){const correct=testScore(v,p);return `<button class="back-link" data-nav="quiz/${v.id}">${icon('back')} К результатам</button>${heading('РАЗБОР ОТВЕТОВ','Вариант '+v.label+': результаты','Верно ${correct} из 18 закрытых вопросов. Открытые ответы оцениваются вручную.')}
  <div class="test-review-list">${v.questions.map((q,i)=>{const a=p.answers[i],isOpen=q.type==='open',correctNow=!isOpen&&testAnswerCorrect(q,a);return `<article class="card test-review-item"><div class="test-review-header"><span>ВОПРОС ${i+1} · ${esc(q.block)}</span><strong class="${isOpen?'review-manual':correctNow?'review-good':'review-bad'}">${isOpen?'Ручная проверка':correctNow?'Верно':'Ошибка'}</strong></div><h3>${esc(q.question)}</h3>${isOpen?`<p class="test-review-answer"><b>Ваш ответ:</b> ${esc(a||'—')}</p><div class="test-rubric"><b>Критерии для проверяющего:</b> ${esc(q.explanation)}</div>`:`<div class="test-review-options">${q.options.map((opt,j)=>{const selected=q.type==='multi'?Array.isArray(a)&&a.includes(j):a===j;const right=q.correct.includes(j);return `<p class="${right?'is-right':selected?'is-wrong':''}"><b>${'ABCD'[j]}</b> ${esc(opt)}${right?' · ✓ Правильно':selected?' · ваш выбор':''}</p>`}).join('')}</div><p class="test-source">${esc(q.source)}</p>`}</article>`}).join('')}</div><div class="test-actions"><button class="button secondary" data-nav="quiz/${v.id}">${icon('back')} К результатам</button></div>`}
 function controlCaseLinks(caseId){const groups=D.controlCriteria;if(!groups)return '';const criteria=[...groups.core,...groups.diagnostic].filter(c=>c.caseIds.includes(caseId));return criteria.length?`<section class="section-card"><h2>Критерии для разбора</h2><div class="control-backlinks">${criteria.map(c=>button(esc((c.code?c.code+' · ':'')+c.title),'control/'+c.id,'secondary small','shield')).join('')}</div></section>`:''}
+function renderOfficeRollout(){
+ return `${button('К разделу контроля','control','secondary small','back')}
+ ${heading('УРОК 7 · ДЛЯ РОПА','Локальное внедрение стандартов в офисе','Организуйте приём обращений и задайте ритм проверок на этапе запуска.')}
+ <section class="section-card">
+  <h2>Перед запуском</h2>
+  <ol>
+   <li>Назначьте владельца входа на каждую смену. При совмещении ролей укажите, кто и в какое время принимает и распределяет обращения.</li>
+   <li>Назначьте подмену на обед, встречу и отпуск. До ухода сотрудника передайте незавершённые обращения и договорённости конкретному коллеге.</li>
+   <li>Распределите каналы: телефонию, почту, заявки сайта и чат. Первичную сортировку почты поручите дежурному; РОП проверяет, что очередь разобрана.</li>
+  </ol>
+  <p>Пример из урока: скользящий график обедов позволяет сохранить дежурного на линии в течение дня.</p>
+ </section>
+ <section class="section-card">
+  <h2>Ежедневно</h2>
+  <ul>
+   <li><strong>Телефон и чат.</strong> В начале смены разберите пропущенные звонки и сообщения за нерабочее время. Днём следите за очередью в панели телефонии и кабинете чата.</li>
+   <li><strong>Почта и заявки с сайта.</strong> Дежурный разбирает почту и вкладку «Входящие события» в АРМ Диспетчера. РОП проверяет, что у поступивших заявок есть результат обработки: приняты к работе или обоснованно отклонены.</li>
+  </ul>
+  <div class="document-actions">${button('Сроки и первый отклик','control/k1','secondary small','shield')}${button('Проверка принятия обращения','control/handoff-acceptance','secondary small','shield')}</div>
+ </section>
+ <section class="section-card">
+  <h2>Регулярно</h2>
+  <ul>
+   <li><strong>Очередь и карточки.</strong> Просматривайте «Задачи моего подразделения» и отчёты по просроченным взаимодействиям и Интересам. На старте берите выборку карточек для разбора с командой.</li>
+   <li><strong>Файл контролёра.</strong> В первые два месяца урок предлагает проверять замечания несколько раз в неделю, затем — раз в неделю. Ставьте личный фильтр по своему офису, чтобы сохранить общий вид файла для коллег.</li>
+   <li><strong>Показатели офиса.</strong> Перед сравнением динамики проверьте, что команда ведёт записи в ЕИС единообразно. Разберите с сотрудниками, где процесс или инструмент мешает корректному учёту.</li>
+  </ul>
+  <div class="document-actions">${button('Критерии проверки карточек','control/diagnostics','secondary small','shield')}${button('Проверка исправлений','control/k5','secondary small','shield')}</div>
+ </section>`;
+}
 function renderControl(){
  const groups=D.controlCriteria;
  const card=c=>`<article class="control-criterion card" id="control-${c.id}"><span class="${c.code?'control-code':'tag teal'}">${esc(c.code||c.area)}</span><h3>${esc(c.title)}</h3><p class="control-description">${esc(c.description)}</p><h4>Что проверить</h4><ul>${c.checks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="control-linked-cases"><h4>Разобрать на примере</h4>${c.caseIds.map(id=>{const example=D.cases.find(x=>x.id===id);return `<button data-nav="case/${example.id}"><span>${esc(example.title)}</span>${icon('arrow')}</button>`}).join('')}</div><details class="control-sources"><summary>Правила и основания</summary>${ruleLinks(c.ruleIds)}</details></article>`;
  return `${heading('РУКОВОДИТЕЛЯМ И КОНТРОЛЁРАМ','Контроль и диагностика продаж','Находите отклонения, разбирайте причины и проверяйте исправления.')}
- <nav class="section-navigation" aria-label="Направления контроля">${button('Основные критерии К1–К5','control/core')}${button('Диагностические критерии','control/diagnostics')}</nav>
+ <nav class="section-navigation" aria-label="Направления контроля">${button('Основные критерии К1–К5','control/core')}${button('Диагностические критерии','control/diagnostics')}${role==='manager'?button('Локальное внедрение','control/rollout'):''}</nav>
  <div class="control-lead"><strong>От факта — к причине и понятному действию.</strong><p>К1–К5 помогают оценить качество работы. Дополнительная диагностика показывает, где нарушены сроки, передача, квалификация или история продажи. Для каждого критерия есть рабочие примеры и ссылки на нужные правила.</p></div>
  <div class="control-process">${[['01','Вход','Событие и первый отклик'],['02','Маршрут','Лид и принятие исполнителем'],['03','Продажа','Интерес и следующий шаг'],['04','Контроль','Проверка и исправление']].map(([n,title,body])=>`<div class="process-stage"><span class="n">ШАГ ${n}</span><strong>${title}</strong><p>${body}</p></div>`).join('')}</div>
  <div class="control-role-grid"><section class="card"><h2>Контролёр</h2><p>Сопоставляет записи с доказательствами, фиксирует конкретное расхождение и передаёт результат РОПу. Перепроверяет устранение замечания.</p></section><section class="card"><h2>РОП и владелец объекта</h2><p>РОП разбирает причину и организует исправление: определяет ответственного и срок. Владелец исправляет записи и продолжает работу с клиентом.</p></section></div>
@@ -453,7 +483,7 @@ function render(){
   case 'case':html=practiceNavigation('cases')+renderCase(arg);break;
  case 'video':html=practiceNavigation('videos')+renderVideo(arg);break;
  case 'glossary':html=renderGlossary(arg);break;
- case 'control':html=renderControl();break;
+ case 'control':html=arg==='rollout'&&role==='manager'?renderOfficeRollout():renderControl();break;
  case 'sources':html=arg==='lessons'&&parts[2]?MU.renderLesson(parts[2],parts[3]):renderSources(arg==='lessons');break;
  case 'search':html=renderSearchPage();break;
  default:html=renderNotFound();
