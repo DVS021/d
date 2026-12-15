@@ -402,12 +402,13 @@ function renderTestReview(v,p){const correct=testScore(v,p);return `<button clas
 function controlCaseLinks(caseId){const groups=D.controlCriteria;if(!groups)return '';const criteria=[...groups.core,...groups.diagnostic].filter(c=>c.caseIds.includes(caseId));return criteria.length?`<section class="section-card"><h2>Критерии для разбора</h2><div class="control-backlinks">${criteria.map(c=>button(esc((c.code?c.code+' · ':'')+c.title),'control/'+c.id,'secondary small','shield')).join('')}</div></section>`:''}
 function rolloutVideo(id,title,description){
  const src='media/lessons/7/'+id;
+ const version='?v='+encodeURIComponent(trainerVersion);
  return `<details class="rollout-demo">
   <summary>${esc(title)}</summary>
   <p>${esc(description)}</p>
-  <div class="video-player-wrap"><video controls playsinline preload="none" poster="${src}.jpg" aria-label="${esc(title)}">
-   <source src="${src}.mp4" type="video/mp4">
-   <track kind="captions" src="${src}.vtt" srclang="ru" label="Русский">
+  <div class="video-player-wrap"><video controls playsinline preload="none" poster="${src}.jpg${version}" aria-label="${esc(title)}">
+   <source src="${src}.mp4${version}" type="video/mp4">
+   <track kind="captions" src="${src}.vtt${version}" srclang="ru" label="Русский">
   </video></div>
  </details>`;
 }
@@ -429,7 +430,7 @@ function renderOfficeRollout(){
    <li><strong>Телефон и чат.</strong> В начале смены разберите пропущенные звонки и сообщения за нерабочее время. Днём следите за очередью в панели телефонии и кабинете чата.</li>
    <li><strong>Почта и заявки с сайта.</strong> Дежурный разбирает почту и вкладку «Входящие события» в АРМ Диспетчера. РОП проверяет, что у поступивших заявок есть результат обработки: приняты к работе или обоснованно отклонены.</li>
   </ul>
-  <p>Демонстрации по уроку Анастасии Водяковой с учебными данными.</p>
+  <p>Фрагменты записи урока Анастасии Водяковой. Данные в рабочих таблицах скрыты.</p>
   ${rolloutVideo('missed-calls','Как проверить пропущенные звонки','Сверьте пропущенные звонки с попытками обратного контакта и найдите обращения, которые ещё требуют действий.')}
   ${rolloutVideo('website-requests','Как проверить обработку заявок с сайта','Сопоставьте «Входящие события» с отчётом «Взаимодействия без основания» и проверьте итог по конкретной заявке.')}
   <div class="document-actions">${button('Сроки и первый отклик','control/k1','secondary small','shield')}${button('Проверка принятия обращения','control/handoff-acceptance','secondary small','shield')}${button('Разобрать заявку с тренером','trainer/lesson7-unlinked-website-request','secondary small','graduation')}</div>
