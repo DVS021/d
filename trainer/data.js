@@ -2240,6 +2240,24 @@ voiceCases.push(...[
       "manager",
       "controller"
     ]
+  },
+  {
+    "id": "lesson7-unlinked-website-request",
+    "title": "Дежурный разобрал заявки, но одна осталась без основания",
+    "question": "Дежурный говорит, что разобрал все заявки с сайта. В отчёте «Взаимодействия без основания» осталась строка по утренней заявке.",
+    "prompt": "Как правильно продолжить работу?",
+    "answer": "Найдите исходную заявку во вкладке «Входящие события». Сверьте ответственного и подтверждение принятия в работу или причину отказа. Выясните, почему строка попала в отчёт.",
+    "record": "Итог обработки, связь с подходящим объектом при наличии основания и срок исправления.",
+    "recordLabel": "Важно сохранить",
+    "sources": [
+      "first-response",
+      "lesson7-website-audit"
+    ],
+    "caseUrl": "index.html#case/lesson7-unlinked-website-request",
+    "roles": [
+      "manager"
+    ],
+    "managerOnly": true
   }
 ]);
 const syncedPracticeSources=[
@@ -3019,6 +3037,13 @@ const syncedPracticeSources=[
     "title": "Урок 5 · Новый запрос по итогам обзвона",
     "text": "Проверьте, есть ли действующий Лид или Интерес по тому же предмету. Если объекта нет и есть основание для Лида по Стандарту №4, создайте Лид и свяжите его с документом «Телемаркетинг». Сохраните итог по участнику.",
     "reference": "index.html#practice/cases/rule/outbound6-new-signal"
+  },
+  {
+    "id": "lesson7-website-audit",
+    "type": "portal_rule",
+    "title": "Урок 7 · Сверка заявок с сайта",
+    "text": "Сверьте исходную заявку во «Входящих событиях» АРМ Диспетчера с отчётом «Взаимодействия без основания». Проверьте, кому передали заявку и чем подтверждён итог обработки.",
+    "reference": "index.html#practice/cases/rule/lesson7-website-audit"
   }
 ];
 for(const source of syncedPracticeSources){const existing=sources.find(s=>s.id===source.id);if(existing)Object.assign(existing,source);else sources.push(source)}
@@ -3117,7 +3142,8 @@ export const voiceCaseTopics=[
     "caseIds": [
       "messenger-contact-not-recorded",
       "correction-needs-recheck",
-      "manager-review-interest-funnel"
+      "manager-review-interest-funnel",
+      "lesson7-unlinked-website-request"
     ]
   },
   {

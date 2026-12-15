@@ -1,7 +1,7 @@
-import { roles, sources, voiceCases, voiceCaseTopics } from './data.js?v=dbcccfd873fe';
-import { audioMap } from './audio-map.js?v=dbcccfd873fe';
-import { audioLevels } from './audio-levels.js?v=dbcccfd873fe';
-import { roleCaseViews } from './role-cases.js?v=dbcccfd873fe';
+import { roles, sources, voiceCases, voiceCaseTopics } from './data.js?v=88d46487abcf';
+import { audioMap } from './audio-map.js?v=88d46487abcf';
+import { audioLevels } from './audio-levels.js?v=88d46487abcf';
+import { roleCaseViews } from './role-cases.js?v=88d46487abcf';
 export { roles, sources, voiceCases, voiceCaseTopics };
 const byId = new Map(sources.map(source => [source.id, source]));
 const portalBase = new URL('../', import.meta.url);
@@ -58,9 +58,12 @@ function result(role, speech, question, ids, stage = 'reflection') {
   }
   return response;
 }
+export function canUseCase(role, topic) {
+ return topic.managerOnly ? role==='manager' : role==='general'||topic.roles.includes(role);
+}
 function caseResult(role, topic, action) {
  const id=topic?.id||'handoff-default';
- if(topic&&role!=='general'&&!topic.roles.includes(role))throw new RangeError('Case is unavailable for this role');
+ if(topic&&!canUseCase(role,topic))throw new RangeError('Case is unavailable for this role');
  const v=roleCaseViews[id]?.[role];
  const ids=topic?topic.sources:['lesson-2-slide-27','lesson-2-slide-28','confirmed-role-policy'];
  const policy=['controller','manager','dispatcher'].includes(role)?['lesson-2-slide-18','confirmed-role-policy']:[];

@@ -252,3 +252,8 @@ button.stat{width:100%;min-width:0;text-align:left;color:inherit;transition:bord
   .lesson-toolbar { align-items: flex-start; }
   .lesson-pagination { width: 100%; justify-content: space-between; gap: 6px; }
 }
+
+.rollout-demo{margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px}
+.rollout-demo summary{color:#28566b;font-weight:700;cursor:pointer}
+.rollout-demo[open] summary{margin-bottom:8px}
+.rollout-demo .video-player-wrap{max-width:760px;margin:12px 0 4px}

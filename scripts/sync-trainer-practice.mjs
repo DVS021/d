@@ -26,7 +26,7 @@ for(const c of d.cases){
  for(const id of c.ruleIds){const source=sourceFor(id);if(byId.has(id)||!newSources.has(id))newSources.set(id,source)}
  if(existingIds.has(c.id))continue;
  const speech=content[c.id];if(!speech)throw new Error('Review speech for '+c.id);
- additions.push({id:c.id,title:c.title,question:speech.facts,prompt:'Как правильно продолжить работу?',answer:speech.principle,record:speech.record,recordLabel:'Важно сохранить',sources:c.ruleIds,caseUrl:'index.html#case/'+c.id,roles:c.roles});
+ additions.push({id:c.id,title:c.title,question:speech.facts,prompt:'Как правильно продолжить работу?',answer:speech.principle,record:speech.record,recordLabel:'Важно сохранить',sources:c.ruleIds,caseUrl:'index.html#case/'+c.id,roles:c.roles,...(c.managerOnly?{managerOnly:true}:{})});
  views[c.id]={};
  for(const role of c.roles){if(!speech[role])throw new Error('Missing role task '+c.id+'/'+role);views[c.id][role]={situation:[c.id==='repeat'&&role==='employee'?'Вы продолжаете работу с клиентом.':perspective[role],speech.facts].filter(Boolean).join(' '),prompt:prompts[role],answer:speech[role]}}
 }

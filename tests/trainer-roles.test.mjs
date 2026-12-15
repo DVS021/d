@@ -1,13 +1,13 @@
 import{test}from'node:test';
 import assert from'node:assert/strict';
 import{readFile}from'node:fs/promises';
-import{guidedTurn,voiceCases,voiceText,roles}from'../trainer/engine.js';
+import{guidedTurn,voiceCases,voiceText,roles,canUseCase}from'../trainer/engine.js';
 import{audioMap}from'../trainer/audio-map.js';
 import{roleCaseViews}from'../trainer/role-cases.js';
 
 test('every available case changes both the task and solution for each role',()=>{
  for(const c of voiceCases){
-  const available=['general',...Object.keys(roles).filter(r=>r!=='general'&&c.roles.includes(r))];
+  const available=Object.keys(roles).filter(role=>canUseCase(role,c));
   for(const action of ['case','case-answer']){
    const replies=available.map(role=>guidedTurn({role,action,caseId:c.id}));
    if(action==='case-answer')assert.equal(new Set(replies.map(r=>r.speech)).size,available.length,c.id+' distinct solution content');
@@ -40,7 +40,7 @@ test('roles keep their responsibilities and the employee UAT review answers the 
 });
 
 test('all selectable role stories and solutions have their own complete recordings',async()=>{
- for(const role of Object.keys(roles))for(const c of [{id:'handoff-default'},...voiceCases.filter(c=>role==='general'||c.roles.includes(role))]){
+ for(const role of Object.keys(roles))for(const c of [{id:'handoff-default'},...voiceCases.filter(c=>canUseCase(role,c))]){
   for(const action of ['case','case-answer']){
    const r=guidedTurn({role,caseId:c.id,action});const file=audioMap[voiceText(r)];
    assert.match(file,/^audio\/[a-f0-9]{16}\.mp3$/,c.id+'/'+role+'/'+action);

@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { guidedTurn, roles, voiceText, voiceCases } from '../trainer/engine.js';
+import { guidedTurn, roles, voiceText, voiceCases, canUseCase } from '../trainer/engine.js';
 
 const { values } = parseArgs({ options: { python: { type: 'string', default: 'python3' }, model: { type: 'string' }, engine: {type:'string',default:'owner'}, reference:{type:'string'}, 'work-dir':{type:'string'}, 'base-python':{type:'string'}, 'base-model':{type:'string'},workers:{type:'string',default:'1'},threads:{type:'string',default:'2'} } });
 const workers=Number(values.workers);
@@ -47,7 +47,7 @@ for(const topic of voiceCases) samples.push(...['case','case-answer'].map(action
 const texts = new Map();
 for(const role of Object.keys(roles))for(const input of samples){
  const topic=input.caseId&&voiceCases.find(c=>c.id===input.caseId);
- if(topic&&role!=='general'&&!topic.roles.includes(role))continue;
+ if(topic&&!canUseCase(role,topic))continue;
  const text=voiceText(guidedTurn({role,...input}));
  const previous=texts.get(text);
  if(previous&&JSON.stringify(previous.style)!==JSON.stringify(styles[role]))throw new Error('Same speech has conflicting role styles');

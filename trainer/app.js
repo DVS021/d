@@ -1,5 +1,5 @@
-import { guidedTurn, roles, voiceCases, voiceCaseTopics } from './engine.js?v=dbcccfd873fe';
-import { initHandoff } from './handoff.js?v=dbcccfd873fe';
+import { guidedTurn, roles, voiceCases, voiceCaseTopics, canUseCase } from './engine.js?v=88d46487abcf';
+import { initHandoff } from './handoff.js?v=88d46487abcf';
 
 const $ = id => document.getElementById(id);
 initHandoff($('handoff'));
@@ -138,7 +138,7 @@ function chooseRole(role, announce = true) {
   const previousTopic=$('caseTopic').value, previousCase=state.caseMode;
   state.request++; stopVoice(true); state.role = role; state.busy = false; state.caseMode=false;
   const defaultOption=document.createElement('option');defaultOption.value='';defaultOption.textContent='Учебный пример: передача запроса по 1С:УАТ';
-  const groups=voiceCaseTopics.map(topic=>{const entries=topic.caseIds.map(id=>voiceCases.find(c=>c.id===id)).filter(c=>c&&(role==='general'||c.roles.includes(role)));if(!entries.length)return null;const group=document.createElement('optgroup');group.label=topic.title;for(const entry of entries){const option=document.createElement('option');option.value=entry.id;option.textContent=entry.title;group.append(option)}return group}).filter(Boolean);
+  const groups=voiceCaseTopics.map(topic=>{const entries=topic.caseIds.map(id=>voiceCases.find(c=>c.id===id)).filter(c=>c&&canUseCase(role,c));if(!entries.length)return null;const group=document.createElement('optgroup');group.label=topic.title;for(const entry of entries){const option=document.createElement('option');option.value=entry.id;option.textContent=entry.title;group.append(option)}return group}).filter(Boolean);
   $('caseTopic').replaceChildren(defaultOption,...groups);
   const keepCase=previousCase&&[...$('caseTopic').options].some(o=>o.value===previousTopic);
   if(keepCase)$('caseTopic').value=previousTopic;
