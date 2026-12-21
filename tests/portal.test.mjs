@@ -10,12 +10,14 @@ const data = context.window.PORTAL_DATA;
 vm.runInNewContext(await readFile(new URL('../assets/tests.js', import.meta.url), 'utf8'), context);
 const tests = context.window.PORTAL_TESTS;
 
-test('all three training variants contain 18 valid closed and 2 open questions', () => {
+test('all three training variants retain valid questions and omit historical criteria and superseded keys', () => {
   assert.equal(tests.variants.length, 3);
+  const removed = { a: [6, 12, 15, 17, 20], b: [3, 6, 10, 13, 15, 17, 20], c: [6, 11, 12, 15, 18, 20] };
   for (const variant of tests.variants) {
-    assert.equal(variant.questions.length, 20);
-    assert.equal(variant.questions.filter(q => q.type === 'open').length, 2);
-    assert.equal(new Set(variant.questions.map(q => q.id)).size, 20);
+    const expected = Array.from({ length: 20 }, (_, i) => i + 1).filter(id => !removed[variant.id].includes(id));
+    assert.deepEqual(Array.from(variant.questions, q => q.id), expected);
+    assert.equal(variant.questions.filter(q => q.type === 'open').length, 1);
+    assert.ok(variant.questions.every(q => !q.historical && !/допмотивац|дополнительн\w* мотивац/iu.test(q.block)));
     for (const q of variant.questions.filter(q => q.type !== 'open')) {
       assert.ok(q.correct.length > 0);
       for (const index of q.correct) assert.ok(q.options[index]);
